@@ -19,7 +19,7 @@ Callback URL: `https://darkgray-beaver-562547.hostingersite.com/api/google-ads/o
 Add that exact URL under the OAuth client's **Authorized redirect URIs** in Google Cloud Console. Do not add it under JavaScript origins instead of redirect URIs.
 
 ## 3. Connect and sync
-1. Sign in to the AgencyOS portal as an administrator.
+1. Sign in to the AnalyticsSEO portal as an administrator.
 2. Call `POST /api/google-ads/connect` with the portal's existing bearer token; open the returned `authorizationUrl` in the browser and grant Google Ads access.
 3. After the callback page confirms connection, return to the portal.
 4. Call `POST /api/google-ads/sync-accounts` with the admin bearer token to refresh the accessible account list.
@@ -32,4 +32,4 @@ Add that exact URL under the OAuth client's **Authorized redirect URIs** in Goog
 - Each Google Ads customer ID may be assigned to only one portal client.
 - Only real Google Ads API results are returned; no placeholder metrics are generated.
 - The integration defaults to Google Ads API `v25`, the current supported major version at implementation time. The API version can be changed using `GOOGLE_ADS_API_VERSION` when upgrading.
-- If a user previously authorized without a refresh token, revoke the AgencyOS Google Ads authorization in Google Account permissions and reconnect.
+- If a user previously authorized without a refresh token, revoke the AnalyticsSEO Google Ads authorization in Google Account permissions and reconnect.
