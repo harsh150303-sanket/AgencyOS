@@ -869,6 +869,29 @@ placeholder="Password"
           AnalyticsSEO test client · ANALYTICSSEO-DEMO
         </div>
 
+        <button type="button" onclick="showForgotPassword()" style="display:block;margin:12px 0 4px auto;padding:4px 0;border:0;background:transparent;color:var(--purple);font-size:13px;font-weight:600;cursor:pointer">
+          Forgot password?
+        </button>
+
+        <div id="forgot-password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgot-password-title">
+          <div class="modal">
+            <div class="modal-head">
+              <h2 id="forgot-password-title">Reset your password</h2>
+              <button type="button" class="modal-close" onclick="hideForgotPassword()" aria-label="Close">&times;</button>
+            </div>
+            <p style="text-align:left;margin-top:0">Enter your account email and we'll send you a secure reset link.</p>
+            <div id="forgot-password-message" class="error-message hidden" style="margin:12px 0;padding:10px;border-radius:8px"></div>
+            <div class="field">
+              <label for="reset-request-email">Email address</label>
+              <input id="reset-request-email" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-light" onclick="hideForgotPassword()">Cancel</button>
+              <button type="button" id="send-reset-link-button" class="btn btn-primary" onclick="requestPasswordReset()">Send reset link</button>
+            </div>
+          </div>
+        </div>
+
         <button
           id="google-login-button"
           class="btn btn-light full"
@@ -904,6 +927,102 @@ function showLoginError(message){
   if(!errorBox) return;
   errorBox.textContent = message;
   errorBox.classList.remove("hidden");
+}
+
+
+function showForgotPassword(){
+  const modal=document.getElementById("forgot-password-modal");
+  const email=document.getElementById("email")?.value.trim() || "";
+  const target=document.getElementById("reset-request-email");
+  const message=document.getElementById("forgot-password-message");
+  if(target && !target.value) target.value=email;
+  if(message){ message.classList.add("hidden"); message.textContent=""; }
+  if(modal) modal.classList.remove("hidden");
+}
+function hideForgotPassword(){
+  document.getElementById("forgot-password-modal")?.classList.add("hidden");
+}
+async function requestPasswordReset(){
+  const email=document.getElementById("reset-request-email")?.value.trim() || "";
+  const button=document.getElementById("send-reset-link-button");
+  const message=document.getElementById("forgot-password-message");
+  if(!email){ message.textContent="Enter your account email address."; message.classList.remove("hidden"); return; }
+  button.disabled=true; button.textContent="Sending...";
+  message.classList.add("hidden");
+  try{
+    const response=await fetch(`${API_URL}/api/auth/password-reset/request`,{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})
+    });
+    const data=await response.json();
+    if(!response.ok || !data.success) throw new Error(data.message || "Unable to send reset link.");
+    message.style.color="#166534";
+    message.style.background="#ecfdf3";
+    message.style.border="1px solid #bbf7d0";
+    message.textContent=data.message;
+    message.classList.remove("hidden");
+  }catch(error){
+    message.style.color="var(--red)";
+    message.style.background="#fff0f0";
+    message.style.border="1px solid #f4cccc";
+    message.textContent=error.message || "Unable to send reset link.";
+    message.classList.remove("hidden");
+  }finally{
+    button.disabled=false; button.textContent="Send reset link";
+  }
+}
+function resetPasswordView(token){
+  return `
+    <div class="login-wrap">
+      <div class="login">
+        <div class="login-logo"><img src="analyticsseo-logo.svg" alt="AnalyticsSEO"></div>
+        <h1>Choose a new password</h1>
+        <p>Enter a new password for your AnalyticsSEO account.</p>
+        <div id="reset-password-message" class="error-message hidden" style="padding:10px;border-radius:8px;margin:14px 0"></div>
+        <div class="field">
+          <label for="new-password">New password</label>
+          <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters">
+        </div>
+        <div class="field">
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Enter password again">
+        </div>
+        <button id="reset-password-button" class="btn btn-primary full" type="button" onclick="submitPasswordReset()">Update password</button>
+        <button type="button" onclick="window.location.href=window.location.pathname" style="display:block;margin:16px auto 0;border:0;background:transparent;color:var(--purple);cursor:pointer">Back to sign in</button>
+      </div>
+    </div>
+  `;
+}
+async function submitPasswordReset(){
+  const token=new URLSearchParams(window.location.search).get("reset_token") || "";
+  const password=document.getElementById("new-password")?.value || "";
+  const confirm=document.getElementById("confirm-password")?.value || "";
+  const message=document.getElementById("reset-password-message");
+  const button=document.getElementById("reset-password-button");
+  if(password.length<8 || password.length>128){
+    message.textContent="Password must be between 8 and 128 characters.";
+    message.classList.remove("hidden"); return;
+  }
+  if(password!==confirm){
+    message.textContent="The passwords do not match.";
+    message.classList.remove("hidden"); return;
+  }
+  button.disabled=true; button.textContent="Updating...";
+  message.classList.add("hidden");
+  try{
+    const response=await fetch(`${API_URL}/api/auth/password-reset/confirm`,{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,newPassword:password})
+    });
+    const data=await response.json();
+    if(!response.ok || !data.success) throw new Error(data.message || "Unable to reset password.");
+    message.style.color="#166534"; message.style.background="#ecfdf3"; message.style.border="1px solid #bbf7d0";
+    message.textContent="Password updated successfully. Return to sign in with your new password.";
+    message.classList.remove("hidden");
+    button.textContent="Password updated";
+    button.disabled=true;
+  }catch(error){
+    message.style.color="var(--red)"; message.textContent=error.message || "Unable to reset password.";
+    message.classList.remove("hidden"); button.disabled=false; button.textContent="Update password";
+  }
 }
 
 async function continueWithGoogle(){
@@ -3009,12 +3128,10 @@ function profile(){
    ========================================================= */
 
 function render(){
-
-  document.getElementById("root").innerHTML =
-    state.loggedIn
-      ? layout()
-      : login();
-
+  const resetToken = new URLSearchParams(window.location.search).get("reset_token");
+  document.getElementById("root").innerHTML = resetToken
+    ? resetPasswordView(resetToken)
+    : (state.loggedIn ? layout() : login());
 }
 
 
@@ -3023,6 +3140,11 @@ function render(){
    ========================================================= */
 
 async function initializeApp(){
+
+  if(new URLSearchParams(window.location.search).get("reset_token")){
+    render();
+    return;
+  }
 
   const token =
     sessionStorage.getItem("analyticsseo_token");
