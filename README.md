@@ -1,6 +1,6 @@
-# AgencyOS
+# AnalyticsSEO
 
-AgencyOS is the rebranded working copy of the supplied marketing client-portal project. It includes a browser frontend, an Express API, Supabase integrations, and database migrations.
+AnalyticsSEO is the rebranded working copy of the supplied marketing client-portal project. It includes a browser frontend, an Express API, Supabase integrations, and database migrations.
 
 ## Current project contents
 
@@ -29,7 +29,7 @@ The root `index.html` can be deployed as a static frontend preview with publish 
 
 ## Important product-development status
 
-This source package is a rebrand of the supplied portal code, not a completed multi-tenant SaaS release. The following AgencyOS business requirements still need implementation and security verification before real customers are onboarded:
+This source package is a rebrand of the supplied portal code, not a completed multi-tenant SaaS release. The following AnalyticsSEO business requirements still need implementation and security verification before real customers are onboarded:
 
 - agency self-service subscription plans and billing;
 - 14-day trial creation, expiry, and enforcement;
