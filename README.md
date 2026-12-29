@@ -1,40 +1,40 @@
 # AgencyOS
 
-**Your agency. One operating system.**
+AgencyOS is the rebranded working copy of the supplied marketing client-portal project. It includes a browser frontend, an Express API, Supabase integrations, and database migrations.
 
-AgencyOS is a multi-tenant digital marketing client portal for agencies and freelancers to manage clients, campaigns, leads, reporting, social media workflows, and marketing integrations.
+## Current project contents
 
-## Product direction
+- `index.html` — portal frontend (static preview entry point)
+- `Backend/` — Node.js / Express API and integration routes
+- `Backend/sql/` and `Backend/migrations/` — database setup and changes
+- `supabase/migrations/` — Supabase migrations
+- `scripts/` and `test/` — checks and tests
+- `.env.example` — placeholder configuration only
 
-- **Super Admin:** manages platform plans, subscriptions, trials, and account status.
-- **Agency Admin:** purchases a plan and manages their own client accounts.
-- **Client:** can access only the data explicitly shared with them by their agency.
+## Run locally
 
-## Launch model
+Requirements: Node.js 18+ and npm.
 
-- 14-day free trial for new agency accounts.
-- Paid admin plans with different client and feature limits.
-- Tenant isolation between agencies and their clients.
-- Super Admin should manage platform-level billing and account metadata without having routine access to private client campaign data, leads, or reports.
+```bash
+npm install
+cp .env.example Backend/.env
+npm start
+```
 
-> **Important:** These are product requirements, not a claim that every SaaS billing, trial, or privacy control is already implemented. Verify access controls, Supabase Row Level Security, secrets handling, and tenant isolation before production use.
+Then open `http://localhost:5000`. Fill in the required values in `Backend/.env` before expecting authentication or connected services to work. Never commit `.env` or real credentials.
 
-## Tech stack
+## Netlify preview
 
-- Node.js / Express backend
-- Supabase database and storage
-- HTML, CSS, and JavaScript frontend
-- Google Ads, Meta, and SEO integrations
+The root `index.html` can be deployed as a static frontend preview with publish directory `.` and no build command. The Express API is not automatically hosted by that static deployment. Login, data, and integrations require the backend to be hosted separately and the frontend API configuration/CORS to be pointed at that backend.
 
-## Getting started
+## Important product-development status
 
-1. Review `Backend/.env.example` and configure server-side environment variables locally.
-2. Install dependencies with `npm install`.
-3. Run the project using the scripts documented in `package.json`.
-4. Apply the required SQL migrations to a test Supabase project before connecting production data.
+This source package is a rebrand of the supplied portal code, not a completed multi-tenant SaaS release. The following AgencyOS business requirements still need implementation and security verification before real customers are onboarded:
 
-Never commit `.env` files, API tokens, service-role keys, OAuth client secrets, or customer data.
+- agency self-service subscription plans and billing;
+- 14-day trial creation, expiry, and enforcement;
+- agency/tenant-level data isolation across every API and database table;
+- platform-owner access restricted to platform account and billing metadata, without access to agencies' private client, lead, or campaign data;
+- production authentication, authorization, integration credential storage, and privacy/legal review.
 
-## Status
-
-AgencyOS is under active development. Subscription billing, plan enforcement, trial expiry, and strict owner-privacy guarantees require explicit implementation and security testing before launch.
+Do not use production customer data until these controls have been implemented and independently tested.

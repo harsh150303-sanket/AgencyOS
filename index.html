@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2E8B57" />
+<meta name="description" content="AgencyOS Client Portal for marketing performance, campaigns, leads, and reports." />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="/pwa-icon.svg" />
+<link rel="apple-touch-icon" href="/pwa-icon.svg" />
+<title>AgencyOS — Client Portal</title>
+
+<style>
+:root{
+  --green:#2E8B57;
+  --purple:#5A3FA0;
+  --light:#F5F7FA;
+  --ink:#222222;
+  --muted:#6b7280;
+  --line:#e7e9ee;
+  --white:#fff;
+  --red:#e5484d;
+  --orange:#d98b20;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--light);
+  color:var(--ink)
+}
+
+button,input,select{font:inherit}
+
+.app{
+  display:flex;
+  min-height:100vh
+}
+
+.sidebar{
+  width:245px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:22px 15px;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  z-index:5
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 8px 24px
+}
+
+.brand img{
+  width:47px;
+  height:47px;
+  object-fit:cover;
+  border-radius:8px
+}
+
+.brand strong{font-size:18px}
+
+.brand small{
+  display:block;
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  margin-top:2px
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:5px
+}
+
+.nav button{
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:12px 13px;
+  border-radius:10px;
+  color:#555;
+  cursor:pointer;
+  display:flex;
+  gap:12px;
+  align-items:center
+}
+
+.nav button:hover{background:#f3f5f7}
+
+.nav button.active{
+  background:linear-gradient(90deg,#eef8f2,#f2effa);
+  color:var(--purple);
+  font-weight:700
+}
+
+.icon{
+  width:22px;
+  text-align:center
+}
+
+.sidebar-footer{
+  position:absolute;
+  left:15px;
+  right:15px;
+  bottom:18px;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  color:var(--muted);
+  font-size:12px
+}
+
+.main{
+  margin-left:245px;
+  width:calc(100% - 245px)
+}
+
+.topbar{
+  height:76px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  position:sticky;
+  top:0;
+  z-index:4
+}
+
+.crumb{
+  color:var(--muted);
+  font-size:13px
+}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--purple));
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:700
+}
+
+.content{
+  padding:28px;
+  max-width:1500px;
+  margin:auto
+}
+
+.page-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px
+}
+
+.page-title h1{
+  font-size:27px;
+  margin:0
+}
+
+.page-title p{
+  color:var(--muted);
+  margin:6px 0 0
+}
+
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:700
+}
+
+.btn-primary{
+  background:var(--green);
+  color:#fff
+}
+
+.btn-purple{
+  background:var(--purple);
+  color:#fff
+}
+
+.btn-light{
+  background:#fff;
+  border:1px solid var(--line)
+}
+
+.grid{
+  display:grid;
+  gap:16px
+}
+
+.kpi-grid{
+  grid-template-columns:repeat(4,1fr)
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 2px 10px rgba(30,35,45,.03)
+}
+
+.kpi .label{
+  color:var(--muted);
+  font-size:13px
+}
+
+.kpi .value{
+  font-size:25px;
+  font-weight:800;
+  margin:9px 0
+}
+
+.up{
+  color:var(--green);
+  font-size:12px;
+  font-weight:700
+}
+
+.down{
+  color:var(--red);
+  font-size:12px;
+  font-weight:700
+}
+
+.two{
+  grid-template-columns:1.5fr 1fr
+}
+
+.three{
+  grid-template-columns:repeat(3,1fr)
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px
+}
+
+.section-head h3{
+  margin:0;
+  font-size:16px
+}
+
+.chart{
+  height:220px;
+  position:relative;
+  overflow:hidden
+}
+
+.chart svg{
+  width:100%;
+  height:100%
+}
+
+.table{
+  width:100%;
+  border-collapse:collapse
+}
+
+.table th,
+.table td{
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid var(--line);
+  font-size:13px
+}
+
+.table th{
+  color:var(--muted);
+  font-weight:600
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700
+}
+
+.green{
+  background:#eaf7ef;
+  color:var(--green)
+}
+
+.purple{
+  background:#f0ecfb;
+  color:var(--purple)
+}
+
+.orange{
+  background:#fff5e6;
+  color:var(--orange)
+}
+
+.red{
+  background:#fff0f0;
+  color:var(--red)
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px
+}
+
+.tabs button{
+  border:1px solid var(--line);
+  background:#fff;
+  padding:9px 15px;
+  border-radius:8px;
+  cursor:pointer
+}
+
+.tabs button.active{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green)
+}
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px
+}
+
+.list-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px
+}
+
+.person{
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+
+.mini{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#edf2ef;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-weight:800
+}
+
+.actions{
+  display:flex;
+  gap:8px
+}
+
+.approval{
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  gap:15px;
+  align-items:center
+}
+
+.thumb{
+  width:100px;
+  height:70px;
+  border-radius:8px;
+  background:linear-gradient(135deg,#dfece5,#e7def6);
+  display:grid;
+  place-items:center;
+  color:var(--purple);
+  font-weight:800
+}
+
+.notification{
+  display:flex;
+  gap:13px;
+  padding:14px;
+  border-bottom:1px solid var(--line)
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--green);
+  margin-top:7px
+}
+
+.login-wrap{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 85% 15%,#eee8fb,transparent 35%),
+    #f7faf8
+}
+
+.login{
+  width:min(420px,92vw);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:34px;
+  box-shadow:0 12px 45px rgba(30,30,40,.08)
+}
+
+.login-logo{
+  text-align:center
+}
+
+.login-logo img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:12px
+}
+
+.login h1{
+  text-align:center;
+  font-size:25px
+}
+
+.login p{
+  text-align:center;
+  color:var(--muted)
+}
+
+.field{
+  margin:14px 0
+}
+
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:6px
+}
+
+.field input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  outline:none
+}
+
+.field input:focus{
+  border-color:var(--green)
+}
+
+.full{
+  width:100%
+}
+
+.hidden{
+  display:none!important
+}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(20,24,30,.45);
+  display:grid;
+  place-items:center;
+  z-index:100;
+}
+.modal{
+  width:min(520px,92vw);
+  background:#fff;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.modal-head h2{margin:0;font-size:20px}
+.modal-close{
+  border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--muted);
+}
+.modal-actions{
+  display:flex;justify-content:flex-end;gap:10px;margin-top:20px;
+}
+.error-message{
+  color:var(--red);
+  background:#fff0f0;
+  border:1px solid #f4cccc;
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+  margin:12px 0
+}
+
+.loading{
+  opacity:.7;
+  pointer-events:none
+}
+
+.hero{
+  background:linear-gradient(135deg,var(--green),var(--purple));
+  color:#fff;
+  border:0
+}
+
+.hero .muted{
+  color:#eee
+}
+
+.metric-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px
+}
+
+.metric{
+  background:rgba(255,255,255,.13);
+  padding:14px;
+  border-radius:10px
+}
+
+.metric b{
+  font-size:22px;
+  display:block;
+  margin-top:5px
+}
+
+.empty{
+  padding:50px;
+  text-align:center;
+  color:var(--muted)
+}
+
+@media(max-width:1000px){
+  .kpi-grid{
+    grid-template-columns:repeat(2,1fr)
+  }
+
+  .two,.three{
+    grid-template-columns:1fr
+  }
+
+  .sidebar{
+    width:72px
+  }
+
+  .brand div,
+  .nav button span:not(.icon),
+  .sidebar-footer{
+    display:none
+  }
+
+  /* Keep navigation icons visible when the sidebar collapses on narrow screens
+     (including when DevTools reduces the page viewport). */
+  .nav button .icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:24px;
+    font-size:19px;
+    line-height:1
+  }
+
+  .brand{
+    justify-content:center
+  }
+
+  .main{
+    margin-left:72px;
+    width:calc(100% - 72px)
+  }
+
+  .nav button{
+    justify-content:center
+  }
+
+  .content{
+    padding:18px
+  }
+
+  .approval{
+    grid-template-columns:70px 1fr
+  }
+
+  .thumb{
+    width:70px;
+    height:60px
+  }
+}
+
+@media(max-width:600px){
+  .topbar{
+    padding:0 15px
+  }
+
+  .content{
+    padding:14px
+  }
+
+  .kpi-grid{
+    grid-template-columns:1fr 1fr
+  }
+
+  .kpi .value{
+    font-size:20px
+  }
+
+  .page-title h1{
+    font-size:22px
+  }
+
+  .metric-row{
+    grid-template-columns:1fr
+  }
+
+  .approval{
+    grid-template-columns:1fr
+  }
+
+  .thumb{
+    width:100%;
+    height:110px
+  }
+}
+
+/* Meta Planner-style social calendar */
+.social-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.social-calendar-month{font-size:19px;font-weight:700;min-width:190px}
+.social-calendar-nav{display:flex;align-items:center;gap:8px}
+.social-calendar-nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
+.social-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);overflow-x:auto}
+.social-calendar-weekday{padding:10px 8px;background:#f8fafc;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+.social-calendar-day{min-height:132px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;min-width:0}
+.social-calendar-day.outside{background:#f8fafc;color:#9ca3af}
+.social-calendar-day.today{background:#f0f7ff}
+.social-calendar-date{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.social-post-card{display:block;border:1px solid #dceee7;background:#eff8f4;border-radius:7px;padding:7px;margin:0 0 6px;min-width:0;color:var(--ink);text-decoration:none;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.social-post-card.scheduled{background:#f1f5ff;border-color:#d9e2ff}
+.social-post-card.failed,.social-post-card.rejected{background:#fff1f1;border-color:#ffd6d6}
+.social-post-meta{display:flex;align-items:center;gap:5px;font-weight:700;margin-bottom:4px}
+.social-post-caption{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.social-calendar-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}
+.social-calendar-legend span{display:flex;gap:5px;align-items:center}
+.social-calendar-dot{width:9px;height:9px;border-radius:3px;display:inline-block;background:#eff8f4;border:1px solid #dceee7}
+@media(max-width:900px){.social-calendar-grid{grid-template-columns:repeat(7,minmax(145px,1fr))}.social-calendar-day{min-height:110px}}
+
+/* Small usability polish: clearer focus, restrained highlights, and safer small-screen tables */
+:focus-visible{outline:3px solid rgba(90,63,160,.35);outline-offset:2px}
+.btn,.nav button,.tabs button,.social-calendar-nav button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.btn:hover{box-shadow:0 3px 10px rgba(30,35,45,.10)}
+.btn:active{transform:translateY(1px)}
+.card{transition:border-color .16s ease,box-shadow .16s ease}
+.card:hover{border-color:#d8d2eb;box-shadow:0 4px 16px rgba(30,35,45,.055)}
+.nav button:focus-visible,.tabs button:focus-visible{outline-offset:1px}
+.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table{min-width:560px}
+input,select,textarea{max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(90,63,160,.09);outline:none}
+@media(max-width:600px){
+  .page-title{align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .page-title .btn,.page-title button{max-width:100%}
+  .topbar{gap:10px}
+  .user{gap:7px}
+  .card{padding:15px;border-radius:12px}
+  .empty{padding:30px 16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.app-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;padding:18px 2px 6px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.app-footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.app-footer a{color:var(--purple);text-decoration:none;font-weight:600}
+.app-footer a:hover{text-decoration:underline}
+@media(max-width:600px){.app-footer{align-items:flex-start;flex-direction:column}.app-footer nav{gap:14px}}
+
+.pwa-install-button{position:fixed;right:16px;bottom:16px;z-index:20;display:none;border:0;border-radius:999px;padding:12px 16px;background:var(--purple);color:#fff;font-weight:700;box-shadow:0 6px 22px rgba(30,20,70,.22);cursor:pointer}
+.pwa-install-button:focus-visible{outline:3px solid rgba(46,139,87,.4);outline-offset:3px}
+@media(max-width:600px){.pwa-install-button{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:11px 14px}}
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+<button id="aqsetu-pwa-install" class="pwa-install-button" type="button" aria-label="Install AgencyOS Client Portal">＋ Install App</button>
+
+<script>
+
+/* =========================================================
+   AGENCYOS CLIENT PORTAL
+   Frontend connected to Node.js backend
+   ========================================================= */
+
+// Served by the Express backend, so use the same origin. Fall back to
+// localhost only if the file is opened directly from disk.
+const API_URL = location.protocol.startsWith("http")
+  ? location.origin
+  : "http://localhost:5000";
+
+const state = {
+  loggedIn: false,
+  page: "Dashboard",
+  role: "client",
+  adminOverview: null,
+  adminLoading: false,
+  adminError: null,
+  adminIntegrations: null,
+  leadStatus: "All Leads",
+  campaignPlatform: "meta",
+  seoDateRange: "Last 28 days",
+  seoEnabled: false,
+  seoStatus: null,
+  seoData: null,
+  seoLoading: false,
+  seoShowAllKeywords: false,
+  user: null,
+  client: null,
+  dashboard: null,
+  dashboardLoading: false,
+  dashboardError: null,
+  googleDashboardData: null,
+  googleDashboardError: null,
+  meta: {
+    status: null,        // response of /api/meta/status
+    accounts: null,      // response of /api/meta/accounts
+    syncing: false,
+    message: null,       // {type:"ok"|"error", text}
+    datePreset: "last_30d"
+  }
+};
+
+const googleAdsState = {
+  status: null, accounts: [], clients: [], selectedClientId: "",
+  selectedAccountIds: [], loading: false, syncing: false, message: null
+};
+const googleAdsReportState = { loading: false, error: "", assetError: "", keywordError: "", searchError: "", negativeError: "", diagnosticsError: "", callsError: "", data: null, assetsData: null, keywordsData: null, searchData: null, negativeData: null, diagnosticsData: null, callsData: null, comparisonData: null, startDate: "", endDate: "" };
+
+const clientPages = [
+  "Dashboard",
+  "Meta Ads",
+  "Google Ads",
+  "Leads",
+  "Social Media",
+  "Content Approval",
+  "Search Console",
+  "Reports",
+  "Notifications",
+  "Profile"
+ ];
+
+const adminPages = ["Admin Overview","Clients","Users","Integrations","Leads","Social Media","Profile"];
+
+const icons = {
+  "Admin Overview":"⌂",
+  "Clients":"▦",
+  "Users":"♙",
+  "Integrations":"◈",
+  "Dashboard":"⌂",
+  "Meta Ads":"◈",
+  "Google Ads":"▥",
+  "Leads":"♙",
+  "Social Media":"◫",
+  "Content Approval":"✓",
+  "Search Console":"⌕",
+  "Reports":"▤",
+  "Notifications":"♢",
+  "Profile":"⚙"
+};
+
+
+/* =========================================================
+   LOGIN SCREEN
+   ========================================================= */
+
+function login(){
+
+  return `
+    <div class="login-wrap">
+
+      <div class="login">
+
+        <div class="login-logo">
+          <img src="logo.jpg" alt="AgencyOS">
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+          Sign in to your AgencyOS account
+        </p>
+
+        <div id="login-error" class="error-message hidden"></div>
+
+        <div class="field">
+
+          <label>Email address</label>
+
+          <input
+            id="email"
+            type="email"
+placeholder="Email address"
+            autocomplete="username"
+          >
+
+        </div>
+
+        <div class="field">
+
+          <label>Password</label>
+
+          <input
+            id="password"
+            type="password"
+placeholder="Password"
+            autocomplete="current-password"
+          >
+
+        </div>
+
+        <button
+          id="login-button"
+          class="btn btn-primary full"
+          onclick="doLogin()"
+        >
+          Sign In
+        </button>
+
+        <div style="
+          text-align:center;
+          color:#999;
+          margin:16px 0;
+          font-size:12px
+        ">
+          AgencyOS test client · AGENCYOS-DEMO
+        </div>
+
+        <button
+          id="google-login-button"
+          class="btn btn-light full"
+          type="button"
+          onclick="continueWithGoogle()"
+        >
+          <span style="display:inline-flex;align-items:center;justify-content:center;gap:10px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.46 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.92 46.98 31.7 46.98 24.55z"/>
+              <path fill="#FBBC05" d="M9.99 28.59A14.4 14.4 0 0 1 9.2 24c0-1.59.28-3.13.78-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.58 10.78l7.41-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.54 0-12.12-4.22-14.01-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Continue with Google
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+
+/* =========================================================
+   GOOGLE SIGN-IN
+   ========================================================= */
+
+let googleSignInInitialized = false;
+
+function showLoginError(message){
+  const errorBox = document.getElementById("login-error");
+  if(!errorBox) return;
+  errorBox.textContent = message;
+  errorBox.classList.remove("hidden");
+}
+
+async function continueWithGoogle(){
+  const button = document.getElementById("google-login-button");
+  if(button){ button.disabled = true; button.style.opacity = ".7"; }
+  try{
+    const response = await fetch(`${API_URL}/api/auth/google-config`, { cache:"no-store" });
+    const config = await response.json();
+    if(!response.ok || !config.success) throw new Error(config.message || "Unable to load Google sign-in.");
+    if(!config.enabled || !config.clientId){
+      throw new Error("Google sign-in setup is incomplete. Ask the AgencyOS administrator to configure GOOGLE_CLIENT_ID.");
+    }
+    if(!window.google?.accounts?.id){
+      await new Promise((resolve,reject)=>{
+        const existing = document.querySelector('script[data-google-identity]');
+        if(existing){
+          existing.addEventListener("load",resolve,{once:true});
+          existing.addEventListener("error",()=>reject(new Error("Could not load Google sign-in.")),{once:true});
+          if(window.google?.accounts?.id) resolve();
+          return;
+        }
+        const script=document.createElement("script");
+        script.src="https://accounts.google.com/gsi/client";
+        script.async=true;
+        script.defer=true;
+        script.dataset.googleIdentity="true";
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error("Could not load Google sign-in. Check your internet connection and try again."));
+        document.head.appendChild(script);
+      });
+    }
+    if(!window.google?.accounts?.id) throw new Error("Google sign-in did not initialize. Please try again.");
+    if(googleSignInInitialized) window.google.accounts.id.cancel();
+    window.google.accounts.id.initialize({
+      client_id: config.clientId,
+      callback: handleGoogleCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true
+    });
+    googleSignInInitialized = true;
+    window.google.accounts.id.prompt(notification=>{
+      if(notification.isNotDisplayed() && notification.getNotDisplayedReason() === "browser_not_supported"){
+        showLoginError("This browser does not support Google sign-in. Try another browser.");
+      }
+    });
+  }catch(error){
+    showLoginError(error.message || "Unable to start Google sign-in.");
+  }finally{
+    if(button){ button.disabled = false; button.style.opacity = ""; }
+  }
+}
+
+async function handleGoogleCredential(response){
+  const button = document.getElementById("google-login-button");
+  const errorBox = document.getElementById("login-error");
+  if(errorBox) errorBox.classList.add("hidden");
+  if(button){button.disabled=true;button.textContent="Signing in with Google...";}
+  try{
+    const result=await fetch(`${API_URL}/api/auth/google`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({credential:response.credential})
+    });
+    const data=await result.json();
+    if(!result.ok || !data.success) throw new Error(data.message || "Google sign-in failed.");
+    sessionStorage.setItem("aqsetu_token",data.token);
+    sessionStorage.setItem("aqsetu_user",JSON.stringify(data.user));
+    state.loggedIn=true;
+    state.user=data.user;
+    await loadClient();
+  }catch(error){
+    showLoginError(error.message || "Unable to sign in with Google.");
+  }finally{
+    const b=document.getElementById("google-login-button");
+    if(b){b.disabled=false;b.innerHTML='<span style="display:inline-flex;align-items:center;justify-content:center;gap:10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.01 13.22l7.98 6.19C11.88 13.72 17.46 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.92 46.98 31.7 46.98 24.55z"/><path fill="#FBBC05" d="M9.99 28.59A14.4 14.4 0 0 1 9.2 24c0-1.59.28-3.13.78-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.58 10.78l7.41-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.54 0-12.12-4.22-14.01-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</span>';}
+  }
+}
+
+
+/* =========================================================
+   REAL LOGIN
+   ========================================================= */
+
+async function doLogin(){
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const errorBox =
+    document.getElementById("login-error");
+
+  const loginButton =
+    document.getElementById("login-button");
+
+  errorBox.classList.add("hidden");
+
+  if(!email || !password){
+
+    errorBox.textContent =
+      "Please enter your email and password.";
+
+    errorBox.classList.remove("hidden");
+
+    return;
+  }
+
+  loginButton.textContent = "Signing in...";
+  loginButton.classList.add("loading");
+
+  try{
+
+    const response = await fetch(
+      `${API_URL}/api/auth/login`,
+      {
+        method:"POST",
+
+        headers:{
+          "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+          email,
+          password
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if(!response.ok || !data.success){
+
+      throw new Error(
+        data.message || "Login failed."
+      );
+    }
+
+    /*
+      Save authentication information
+    */
+
+    // Keep credential login consistent with Google login and loadClient(),
+    // which both use sessionStorage for the active session.
+    sessionStorage.setItem(
+      "aqsetu_token",
+      data.token
+    );
+
+    sessionStorage.setItem(
+      "aqsetu_user",
+      JSON.stringify(data.user)
+    );
+
+    state.loggedIn = true;
+    state.user = data.user;
+
+    /*
+      Load actual client information
+    */
+
+    await loadClient();
+
+  }
+  catch(error){
+
+    console.error("Login error:",error);
+
+    errorBox.textContent =
+      error.message ||
+      "Unable to connect to AgencyOS server.";
+
+    errorBox.classList.remove("hidden");
+
+  }
+  finally{
+
+    if(document.getElementById("login-button")){
+
+      loginButton.textContent = "Sign In";
+      loginButton.classList.remove("loading");
+
+    }
+
+  }
+}
+
+
+/* =========================================================
+   LOAD CLIENT FROM BACKEND
+   ========================================================= */
+
+async function loadClient(){
+
+  const token =
+    sessionStorage.getItem("aqsetu_token");
+
+  if(!token){
+
+    logout();
+    return;
+  }
+
+  if(state.user?.role === "admin"){
+    state.client = null;
+    await loadAdminOverview();
+    state.loggedIn = true;
+    render();
+    return;
+  }
+
+  try{
+
+    const response = await fetch(
+      `${API_URL}/api/clients`,
+      {
+        method:"GET",
+
+        headers:{
+          "Authorization":`Bearer ${token}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if(!response.ok || !data.success){
+
+      throw new Error(
+        data.message || "Unable to load client."
+      );
+    }
+
+    state.client = data.client;
+
+    state.loggedIn = true;
+
+    await Promise.all([loadDashboard(), loadMetaStatus(), loadSeoStatus()]);
+
+    render();
+
+  } catch(error){
+
+    console.error(
+      "Client loading error:",
+      error
+    );
+
+    sessionStorage.removeItem("aqsetu_token");
+
+    state.loggedIn = false;
+    state.user = null;
+    state.client = null;
+    state.dashboard = null;
+
+    render();
+
+  }
+
+}
+async function loadAdminOverview(){
+  state.adminLoading = true;
+  state.adminError = null;
+  try{
+    state.adminOverview = await apiRequest("/api/admin/overview");
+  }catch(error){
+    console.error("Admin overview error:", error);
+    state.adminError = error.message || "Unable to load admin data.";
+  }finally{
+    state.adminLoading = false;
+  }
+}
+
+async function loadAdminIntegrations(){
+  try{ state.adminIntegrations = await apiRequest("/api/admin/integrations"); }
+  catch(error){ state.adminIntegrations = {success:false,integrations:[],error:error.message}; }
+}
+async function adminRefresh(){ await loadAdminOverview(); if(state.page === "Integrations") await loadAdminIntegrations(); render(); }
+async function createAdminClient(){
+  const clientCode=prompt("Client code (e.g. ABC-001):"), companyName=prompt("Company name:"), displayName=prompt("Display name:");
+  if(!clientCode||!companyName||!displayName)return;
+  try{await apiRequest("/api/admin/clients",{method:"POST",body:JSON.stringify({clientCode,companyName,displayName})});await adminRefresh();}catch(e){alert(e.message);}
+}
+
+async function deleteAdminClient(id,name){
+  if(!confirm('Delete client "'+name+'"? This archives the client, deactivates its users, and preserves reporting history.'))return;
+  try{await apiRequest('/api/admin/clients/'+encodeURIComponent(id),{method:'DELETE'});await adminRefresh();alert('Client archived and users deactivated.');}
+  catch(e){alert(e.message);}
+}
+async function deleteAdminUser(id,name){
+  if(!confirm('Permanently delete user "'+name+'"? This cannot be undone.'))return;
+  try{await apiRequest('/api/admin/users/'+encodeURIComponent(id),{method:'DELETE'});await adminRefresh();alert('User deleted.');}
+  catch(e){alert(e.message);}
+}
+
+async function toggleAdminClient(id,current){try{await apiRequest("/api/admin/clients/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status:current==="active"?"inactive":"active"})});await adminRefresh();}catch(e){alert(e.message);}}
+function openAddUserModal(){
+  const clients=state.adminOverview?.clients||[];
+  if(!clients.length){alert("Create a client first.");return;}
+  const existing=document.getElementById("add-user-modal");
+  if(existing) existing.remove();
+  document.body.insertAdjacentHTML("beforeend",`
+    <div id="add-user-modal" class="modal-backdrop" onclick="if(event.target===this) closeAddUserModal()">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Add Client User</h2>
+          <button class="modal-close" type="button" onclick="closeAddUserModal()">×</button>
+        </div>
+        <div class="field">
+          <label>Client</label>
+          <select id="new-user-client" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px">
+            ${clients.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)} (${esc(x.client_code)})</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>User name</label>
+          <input id="new-user-name" type="text" placeholder="e.g. Rahul Sharma">
+        </div>
+        <div class="field">
+          <label>Email address</label>
+          <input id="new-user-email" type="email" placeholder="e.g. rahul@company.com">
+        </div>
+        <div class="field">
+          <label>Temporary password</label>
+          <input id="new-user-password" type="password" minlength="8" placeholder="Minimum 8 characters">
+        </div>
+        <div id="new-user-error" class="error-message hidden"></div>
+        <div class="modal-actions">
+          <button class="btn btn-light" type="button" onclick="closeAddUserModal()">Cancel</button>
+          <button class="btn btn-primary" type="button" onclick="submitAdminUser()">Create User</button>
+        </div>
+      </div>
+    </div>
+  `);
+  document.getElementById("new-user-name").focus();
+}
+function closeAddUserModal(){
+  document.getElementById("add-user-modal")?.remove();
+}
+async function submitAdminUser(){
+  const clientId=document.getElementById("new-user-client")?.value;
+  const name=document.getElementById("new-user-name")?.value.trim();
+  const email=document.getElementById("new-user-email")?.value.trim();
+  const password=document.getElementById("new-user-password")?.value;
+  const error=document.getElementById("new-user-error");
+  if(!clientId||!name||!email||!password){error.textContent="Please fill in all fields.";error.classList.remove("hidden");return;}
+  if(password.length<8){error.textContent="Password must be at least 8 characters.";error.classList.remove("hidden");return;}
+  try{
+    await apiRequest("/api/admin/users",{method:"POST",body:JSON.stringify({clientId,name,email,password})});
+    closeAddUserModal();
+    await adminRefresh();
+  }catch(e){
+    error.textContent=e.message||"Unable to create user.";
+    error.classList.remove("hidden");
+  }
+}
+async function toggleAdminUser(id,current){try{await apiRequest("/api/admin/users/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status:current==="active"?"inactive":"active"})});await adminRefresh();}catch(e){alert(e.message);}}
+
+async function loadDashboard() {
+
+  state.dashboardLoading = true;
+  state.dashboardError = null;
+
+  try {
+
+    const data = await apiRequest("/api/dashboard");
+
+    if(data.success){
+      state.dashboard = data;
+    }
+
+    // Keep Google Ads metrics separate from Meta/manual totals.
+    try {
+      const clientId = state.client?.id || state.user?.clientId;
+      if (!clientId) throw new Error("Your portal user is not linked to a client.");
+      const now = new Date();
+      const start = new Date(now);
+      start.setDate(start.getDate() - 29);
+      const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      state.googleDashboardData = await apiRequest("/api/google-ads/campaigns?clientId="+encodeURIComponent(clientId)+"&startDate="+iso(start)+"&endDate="+iso(now));
+      state.googleDashboardError = "";
+    } catch (googleError) {
+      state.googleDashboardData = null;
+      state.googleDashboardError = googleError.message || "Google Ads dashboard metrics are unavailable.";
+    }
+
+  } catch(error){
+
+    console.error("Dashboard loading error:", error);
+    state.dashboardError =
+      error.message || "Unable to load dashboard data.";
+
+  } finally {
+
+    state.dashboardLoading = false;
+
+  }
+
+}
+
+/* =========================================================
+   META CONNECTION / SYNC (all calls go to our backend;
+   the browser never sees a Meta token)
+   ========================================================= */
+
+async function loadMetaStatus(){
+  try{
+    state.meta.status = await apiRequest("/api/meta/status");
+  }catch(error){
+    console.error("Meta status error:", error);
+    state.meta.message = { type:"error", text:error.message };
+  }
+}
+
+async function disconnectMeta(clientId, clientName){
+  const target = clientId ? `the Meta connection for ${clientName || "this client"}` : "your Meta connection";
+  if(!confirm(`Disconnect ${target}? Campaign and social-post history will remain, but live Meta data will stop until reconnected.`)) return;
+  try{
+    const result = await apiRequest("/api/meta/disconnect", { method:"POST", body:JSON.stringify(clientId ? {clientId} : {}) });
+    state.meta.message = { type:"ok", text:result.message || "Meta disconnected." };
+    state.meta.accounts = null;
+    if(!clientId) await Promise.all([loadMetaStatus(), loadDashboard()]);
+    else { state.adminIntegrations = null; await loadAdminIntegrations(); }
+    render();
+  }catch(error){ state.meta.message = { type:"error", text:error.message }; render(); }
+}
+
+async function connectMeta(clientId){
+  try{
+    const connectUrl = "/api/meta/connect" + (clientId ? "?clientId=" + encodeURIComponent(clientId) : "");
+    const data = await apiRequest(connectUrl);
+    const popup = window.open(data.authUrl, "aqsetu_meta", "width=620,height=760");
+    if(!popup){
+      window.location.href = data.authUrl;
+      return;
+    }
+    const timer = setInterval(async () => {
+      if(popup.closed){
+        clearInterval(timer);
+        await loadMetaStatus();
+        await loadDashboard();
+        render();
+      }
+    }, 800);
+  }catch(error){
+    state.meta.message = { type:"error", text:error.message };
+    render();
+  }
+}
+
+async function loadMetaAccounts(){
+  try{
+    state.meta.accounts = await apiRequest("/api/meta/accounts");
+  }catch(error){
+    state.meta.message = { type:"error", text:error.message };
+  }
+  render();
+}
+
+async function selectAdAccount(adAccountId){
+  try{
+    await apiRequest("/api/meta/account", {
+      method:"POST",
+      body: JSON.stringify({ adAccountId })
+    });
+    state.meta.message = { type:"ok", text:"Ad account selected. Click “Sync now” to import its campaigns." };
+    state.meta.accounts = null;
+    await loadMetaStatus();
+    await loadDashboard();
+  }catch(error){
+    state.meta.message = { type:"error", text:error.message };
+  }
+  render();
+}
+
+async function syncMeta(){
+  if(state.meta.syncing) return;
+  state.meta.syncing = true;
+  state.meta.message = null;
+  render();
+  try{
+    const data = await apiRequest("/api/meta/sync", {
+      method:"POST",
+      body: JSON.stringify({ datePreset: state.meta.datePreset })
+    });
+    state.meta.message = {
+      type:"ok",
+      text:`Synced ${data.campaignsSynced} campaign(s) from Meta.`
+    };
+    await loadMetaStatus();
+    await loadDashboard();
+  }catch(error){
+    state.meta.message = { type:"error", text:error.message };
+  }
+  state.meta.syncing = false;
+  render();
+}
+
+function setDatePreset(value){
+  state.meta.datePreset = value;
+  render();
+}
+
+/* =========================================================
+   FORMAT HELPERS (missing values render as an em dash)
+   ========================================================= */
+
+function esc(v){
+  return String(v ?? "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function fmtNum(v){
+  return (v === null || v === undefined || v === "")
+    ? "—" : Number(v).toLocaleString("en-IN");
+}
+
+function fmtMoney(v){
+  if(v === null || v === undefined || v === "") return "—";
+  const cur = state.dashboard?.currency;
+  try{
+    return Number(v).toLocaleString("en-IN", {
+      style:"currency",
+      currency: cur || "INR",
+      maximumFractionDigits: 2
+    });
+  }catch{
+    return Number(v).toLocaleString("en-IN", { maximumFractionDigits:2 });
+  }
+}
+
+function fmtPct(v){
+  return (v === null || v === undefined || v === "")
+    ? "—" : `${Number(v).toFixed(2)}%`;
+}
+
+function fmtDate(d){
+  if(!d) return "";
+  const dt = new Date(d.length === 10 ? d + "T00:00:00" : d);
+  return isNaN(dt) ? "" : dt.toLocaleDateString("en-IN", {
+    day:"2-digit", month:"short", year:"numeric"
+  });
+}
+
+function rangeLabel(){
+  const r = state.dashboard?.dateRange;
+  return r ? `${fmtDate(r.start)} – ${fmtDate(r.stop)}` : "No data yet";
+}
+
+/* One banner that covers every non-happy state. */
+function dataBanner(){
+  const d = state.dashboard;
+  const box = (text, kind = "info", action = "") => `
+    <div class="card" style="margin-bottom:16px;border-left:4px solid ${
+      kind === "error" ? "#c0392b" : kind === "warn" ? "#e67e22" : "var(--purple)"
+    }">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:14px">${text}</span>${action}
+      </div>
+    </div>`;
+  const goCampaigns = `<button class="btn btn-primary" onclick="go('Campaigns')">Open Campaigns</button>`;
+
+  if(state.dashboardLoading && !d) return box("Loading your marketing data…");
+  if(state.dashboardError) return box(`Could not load dashboard data: ${esc(state.dashboardError)}`, "error",
+    `<button class="btn btn-light" onclick="reloadDashboard()">Retry</button>`);
+  if(!d) return "";
+  if(d.meta?.expired) return box("Your Meta connection has expired. Reconnect to keep data fresh.", "warn", goCampaigns);
+  if(d.dataSource === "meta") return "";
+  if(!d.meta?.connected) return box(
+    d.dataSource === "manual"
+      ? "Showing sample data. Connect a Meta ad account to see real performance."
+      : "No Meta ad account is connected yet.", "warn", goCampaigns);
+  return box("Meta is connected but no campaigns have been synced yet.", "info", goCampaigns);
+}
+
+async function reloadDashboard(){
+  await loadDashboard();
+  render();
+}
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+function logout(){
+
+  sessionStorage.removeItem("aqsetu_token");
+  sessionStorage.removeItem("aqsetu_user");
+
+  state.loggedIn = false;
+  state.user = null;
+  state.client = null;
+  state.dashboard = null;
+  state.dashboardError = null;
+  state.meta.status = null;
+  state.meta.accounts = null;
+  state.meta.message = null;
+  state.page = "Dashboard";
+
+  render();
+}
+
+
+/* =========================================================
+   AUTHENTICATED API HELPER
+   ========================================================= */
+
+async function apiRequest(
+  endpoint,
+  options = {}
+){
+
+  const token =
+    sessionStorage.getItem("aqsetu_token");
+
+  if(!token){
+
+    logout();
+
+    throw new Error(
+      "Authentication required"
+    );
+  }
+
+  const response = await fetch(
+    `${API_URL}${endpoint}`,
+    {
+      ...options,
+
+      headers:{
+        "Content-Type":"application/json",
+        ...(options.headers || {}),
+        "Authorization":`Bearer ${token}`
+      }
+    }
+  );
+
+  const data = await response.json();
+
+  if(response.status === 401){
+
+    logout();
+
+    throw new Error(
+      "Session expired. Please log in again."
+    );
+  }
+
+  if(!response.ok){
+
+    throw new Error(
+      data.message || "Request failed."
+    );
+  }
+
+  return data;
+}
+
+
+/* =========================================================
+   APP LAYOUT
+   ========================================================= */
+
+function layout(){
+
+  const clientName =
+    state.client?.display_name ||
+    "AgencyOS";
+
+  const companyName =
+    state.client?.company_name ||
+    "ArtiQuono Setu";
+
+  const userName =
+    state.user?.name ||
+    "AgencyOS Admin";
+
+  return `
+
+    <div class="app">
+
+      <aside class="sidebar">
+
+        <div class="brand">
+
+          <img src="logo.jpg" alt="AgencyOS">
+
+          <div>
+
+            <strong>AgencyOS</strong>
+
+            <small>
+              BRIDGING CREATIVITY & GROWTH
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="nav">
+
+          ${(state.user?.role === "admin" ? adminPages : clientPages.filter(page => page !== "Search Console" || state.seoEnabled)).map(page => `
+
+            <button
+              class="${state.page === page ? "active" : ""}"
+              onclick="go('${page}')"
+            >
+
+              <span class="icon">
+                ${icons[page]}
+              </span>
+
+              <span>
+                ${page}
+              </span>
+
+            </button>
+
+          `).join("")}
+
+        </div>
+
+        <div class="sidebar-footer">
+
+          Client:
+          <b>${clientName}</b>
+
+          <br>
+
+          ID:
+          ${state.client?.client_code || "AGENCYOS-DEMO"}
+
+        </div>
+
+      </aside>
+
+
+      <main class="main">
+
+        <header class="topbar">
+
+          <div class="crumb">
+            AgencyOS / ${state.page}
+          </div>
+
+          <div class="user">
+
+            <span style="font-size:13px">
+              ${state.user?.role === "admin" ? "Agency Administration" : companyName}
+            </span>
+
+            <div class="avatar">
+              ${userName
+                .split(" ")
+                .map(x => x[0])
+                .join("")
+                .substring(0,2)
+                .toUpperCase()
+              }
+            </div>
+
+          </div>
+
+        </header>
+
+
+        <section class="content">
+
+          ${pageContent()}
+
+          <footer class="app-footer" aria-label="Legal and privacy links">
+            <span>© ${new Date().getFullYear()} AgencyOS</span>
+            <nav aria-label="Legal links">
+              <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+              <a href="/data-deletion.html" target="_blank" rel="noopener noreferrer">Data Deletion</a>
+            </nav>
+          </footer>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  `;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function go(page){
+
+  state.page = page;
+
+  render();
+  if(page === "Notifications") setTimeout(loadNotifications, 0);
+}
+
+
+/* =========================================================
+   PAGE ROUTER
+   ========================================================= */
+
+function pageContent(){
+
+  if(state.user?.role === "admin"){
+    switch(state.page){
+      case "Admin Overview": return adminOverview();
+      case "Clients": return adminClients();
+      case "Users": return adminUsers();
+      case "Integrations": return adminIntegrations();
+      case "Leads": return leads();
+      case "Social Media": return social();
+      case "Profile": return profile();
+      default: return adminOverview();
+    }
+  }
+
+  switch(state.page){
+
+    case "Dashboard":
+      return dashboard();
+
+    case "Meta Ads":
+      return metaCampaigns();
+
+    case "Google Ads":
+      return googleAdsCampaigns();
+
+    case "Leads":
+      return leads();
+
+    case "Social Media":
+      return social();
+
+    case "Content Approval":
+      return approval();
+
+    case "Search Console":
+      return seo();
+
+    case "Reports":
+      return reports();
+
+    case "Notifications":
+      return notifications();
+
+    case "Profile":
+      return profile();
+
+    default:
+      return dashboard();
+  }
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+function title(
+  heading,
+  subtitle,
+  button = ""
+){
+
+  return `
+
+    <div class="page-title">
+
+      <div>
+
+        <h1>${heading}</h1>
+
+        <p>${subtitle}</p>
+
+      </div>
+
+      ${button}
+
+    </div>
+
+  `;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+function adminOverview(){
+  const o = state.adminOverview;
+  const clients = o?.clients || [];
+  const users = o?.users || [];
+  const spend = clients.reduce((n,c)=>n+Number(c.spend||0),0);
+  const leads = clients.reduce((n,c)=>n+Number(c.leads||0),0);
+
+  if(state.adminLoading && !o) return title("Agency Admin","Loading clients and users.") + '<div class="card empty">Loading agency data…</div>';
+  if(state.adminError) return title("Agency Admin","Agency-wide management.") + '<div class="card"><div class="error-message">'+esc(state.adminError)+'</div></div>';
+
+  return title("Agency Admin","Manage all AgencyOS clients and users.")
+    + '<div class="grid kpi-grid">'
+    + '<div class="card kpi"><div class="label">Clients</div><div class="value">'+fmtNum(clients.length)+'</div></div>'
+    + '<div class="card kpi"><div class="label">Client Users</div><div class="value">'+fmtNum(users.filter(u=>u.role!=="admin").length)+'</div></div>'
+    + '<div class="card kpi"><div class="label">Ad Spend</div><div class="value">'+fmtMoney(spend)+'</div></div>'
+    + '<div class="card kpi"><div class="label">Campaign-reported leads</div><div class="value">'+fmtNum(leads)+'</div><div class="muted" style="font-size:12px;margin-top:6px">From campaign performance data; not individual lead records.</div></div>'
+    + '</div><div style="height:16px"></div>'
+    + '<div class="card"><div class="section-head"><h3>Clients</h3><span class="badge purple">Agency view</span></div>'
+    + (clients.length ? '<div style="overflow-x:auto"><table class="table"><thead><tr><th>Client</th><th>Code</th><th>Users</th><th>Spend</th><th>Clicks</th><th>Campaign-reported leads</th><th>Status</th></tr></thead><tbody>'
+      + clients.map(c=>'<tr><td><b>'+esc(c.display_name)+'</b><div class="muted">'+esc(c.company_name)+'</div></td><td>'+esc(c.client_code)+'</td><td>'+fmtNum(c.userCount)+'</td><td>'+fmtMoney(c.spend)+'</td><td>'+fmtNum(c.clicks)+'</td><td>'+fmtNum(c.leads)+'</td><td>'+esc(c.status)+'</td></tr>').join('')
+      + '</tbody></table></div>' : '<div class="empty">No clients found.</div>')
+    + '</div><div style="height:16px"></div>'
+    + '<div class="card"><div class="section-head"><h3>Users</h3><span class="badge green">'+fmtNum(users.length)+' total</span></div>'
+    + (users.length ? '<table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Client</th><th>Status</th></tr></thead><tbody>'
+      + users.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.role)+'</td><td>'+esc(clients.find(c=>c.id===u.client_id)?.display_name || "Agency")+'</td><td>'+esc(u.status)+'</td></tr>').join('')
+      + '</tbody></table>' : '<div class="empty">No users found.</div>')
+    + '</div>';
+}
+
+function adminClients(){
+ const clients=state.adminOverview?.clients||[];
+ return title("Clients","Manage client accounts and service access.",'<button class="btn btn-primary" onclick="createAdminClient()">+ Add Client</button> <button class="btn btn-light" onclick="openImportModal()">Import Data</button>')
+ + '<div class="card"><div style="overflow-x:auto"><table class="table"><thead><tr><th>Client</th><th>Code</th><th>Website</th><th>Users</th><th>Status</th><th>Actions</th></tr></thead><tbody>'
+ + clients.map(c=>'<tr><td><b>'+esc(c.display_name)+'</b><div class="muted">'+esc(c.company_name)+'</div></td><td>'+esc(c.client_code)+'</td><td>'+esc(c.website||"—")+'</td><td>'+fmtNum(c.userCount)+'</td><td>'+esc(c.status)+'</td><td>'+(c.status==="deleted"?'Archived':'<button class="btn btn-light" onclick="openImportModal(\''+c.id+'\')">Import CSV</button> <button class="btn btn-light" onclick="openSeoSettings(\''+c.id+'\')">Search Console Settings</button> <button class="btn btn-light" onclick="toggleAdminClient(\''+c.id+'\',\''+c.status+'\')">'+(c.status==="active"?"Deactivate":"Activate")+'</button> <button class="btn btn-light" style="color:var(--red)" onclick="deleteAdminClient(\''+c.id+'\',\''+esc(c.display_name)+'\')">Delete</button>')+'</td></tr>').join('')
+ + '</tbody></table></div></div>';
+}
+async function openSeoSettings(clientId){
+ try{
+  const r=await apiRequest("/api/admin/seo-settings");const client=(r.clients||[]).find(c=>c.id===clientId);if(!client){alert("Client not found.");return;}
+  const seo=client.seo||{},modal=document.createElement("div");modal.className="modal-backdrop";modal.id="seo-settings-modal";
+  modal.innerHTML='<div class="modal" style="max-width:620px"><div class="modal-head"><h2>Search Console Settings</h2><button class="modal-close" onclick="document.getElementById(\'seo-settings-modal\').remove()">×</button></div><p class="muted">'+esc(client.display_name)+' · Enable only if this client needs Search Console reporting.</p><label style="display:flex;align-items:center;gap:10px;margin:18px 0"><input id="seo-enabled" type="checkbox" '+(seo.enabled?'checked':'')+'> Enable Search Console for this client</label><div class="field"><label>Website / Search Console property URL</label><input id="seo-site-url" value="'+esc(seo.site_url||client.website||'')+'" placeholder="https://example.com/" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:8px"></div><p class="muted">Search Console configured: '+(r.configured.searchConsole?'Yes':'No — add service account JSON in Hostinger')+'</p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-light" onclick="document.getElementById(\'seo-settings-modal\').remove()">Cancel</button><button class="btn btn-primary" onclick="saveSeoSettings(\''+clientId+'\')">Save Settings</button><button class="btn btn-light" onclick="syncClientSeo(\''+clientId+'\')">Sync Search Console Now</button></div></div>';
+  document.body.appendChild(modal);
+ }catch(e){alert(e.message);}
+}
+async function saveSeoSettings(clientId){
+ try{await apiRequest("/api/admin/seo-settings/"+encodeURIComponent(clientId),{method:"PUT",body:JSON.stringify({enabled:document.getElementById("seo-enabled").checked,siteUrl:document.getElementById("seo-site-url").value.trim()})});document.getElementById("seo-settings-modal").remove();alert("Search Console settings saved.");}
+ catch(e){alert(e.message);}
+}
+async function syncClientSeo(clientId){
+ try{const r=await apiRequest("/api/seo/sync",{method:"POST",body:JSON.stringify({clientId})});alert((r.results||[]).map(x=>x.provider+": "+(x.success?"Synced":x.message)).join("\n"));}
+ catch(e){alert(e.message);}
+}
+
+let pendingImportRows = [];
+function parseImportCsv(text){
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(ch==='"'&&quoted&&next==='"'){cell+='"';i++;}
+    else if(ch==='"'){quoted=!quoted;}
+    else if(ch===","&&!quoted){row.push(cell.trim());cell="";}
+    else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&next==="\n")i++;row.push(cell.trim());if(row.some(v=>v!==""))rows.push(row);row=[];cell="";}
+    else cell+=ch;
+  }
+  if(quoted)throw new Error("CSV has an unclosed quotation mark.");
+  row.push(cell.trim());if(row.some(v=>v!==""))rows.push(row);
+  if(rows.length<2)throw new Error("CSV must contain a header row and at least one data row.");
+  const headers=rows.shift().map(h=>h.trim().toLowerCase().replace(/[\s-]+/g,"_"));
+  if(headers.some(h=>!h)||new Set(headers).size!==headers.length)throw new Error("Column headers must be non-empty and unique.");
+  return rows.map(values=>Object.fromEntries(headers.map((h,i)=>[h,values[i]||""])));
+}
+function openImportModal(clientId){
+  if(!(state.adminOverview?.clients||[]).length){alert("Create a client first.");return;}
+  const old=document.getElementById("data-import-modal");if(old)old.remove();pendingImportRows=[];
+  const options=(state.adminOverview.clients||[]).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===(clientId||"")?"selected":"")+'>'+esc(x.display_name)+" ("+esc(x.client_code)+")"+'</option>').join("");
+  document.body.insertAdjacentHTML("beforeend",'<div id="data-import-modal" class="modal-backdrop" onclick="if(event.target===this) closeImportModal()"><div class="modal" style="max-width:760px"><div class="modal-head"><h2>Import Client Data</h2><button class="modal-close" onclick="closeImportModal()">×</button></div><p class="muted">Upload a UTF-8 CSV file. Maximum 1,000 rows. Existing duplicate campaigns/leads are skipped.</p><div class="field"><label>Client</label><select id="import-client" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px">'+options+'</select></div><div class="field"><label>Data type</label><select id="import-type" onchange="resetImportPreview()" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px"><option value="campaigns">Campaign performance</option><option value="leads">Leads</option></select></div><div class="field"><label>CSV file</label><input id="import-file" type="file" accept=".csv,text/csv" onchange="previewImportFile(this)"></div><div id="import-help" class="muted" style="font-size:13px">Campaign headers: campaign_name, platform, spend, impressions, clicks, leads, conversions, cpl, roas, date_start, date_stop, status. Platform: meta, google, linkedin, tiktok, other.</div><div id="import-preview" style="margin-top:12px"></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn btn-light" onclick="closeImportModal()">Cancel</button><button id="import-submit" class="btn btn-primary" disabled onclick="submitImportData()">Import Data</button></div></div></div>');
+}
+function resetImportPreview(){
+  pendingImportRows=[];const p=document.getElementById("import-preview");if(p)p.innerHTML="";
+  const s=document.getElementById("import-submit");if(s){s.disabled=true;s.textContent="Import Data";}
+  const h=document.getElementById("import-help");if(h)h.textContent=document.getElementById("import-type").value==="campaigns"?"Campaign headers: campaign_name, platform, spend, impressions, clicks, leads, conversions, cpl, roas, date_start, date_stop, status. Platforms: meta, google, linkedin, tiktok, other.":"Lead headers: name, email, phone, source, campaign, status, notes. Each lead needs a name and email or phone.";
+}
+function previewImportFile(input){
+  resetImportPreview();const file=input.files&&input.files[0];if(!file)return;
+  if(!file.name.toLowerCase().endsWith(".csv")){alert("Please select a CSV file.");input.value="";return;}
+  if(file.size>5*1024*1024){alert("CSV file must be 5 MB or smaller.");input.value="";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      pendingImportRows=parseImportCsv(String(reader.result||""));
+      if(pendingImportRows.length>1000)throw new Error("Maximum 1,000 rows per import.");
+      const preview=document.getElementById("import-preview"),headers=Object.keys(pendingImportRows[0]||{});
+      preview.innerHTML="<p><b>"+pendingImportRows.length+" rows ready to review</b> · "+headers.map(esc).join(", ")+"</p><div style='overflow-x:auto;max-height:220px'><table class='table'><thead><tr>"+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+pendingImportRows.slice(0,5).map(row=>"<tr>"+headers.map(h=>"<td>"+esc(row[h]||"—")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div><p class='muted'>Showing first "+Math.min(5,pendingImportRows.length)+" rows.</p>";
+      document.getElementById("import-submit").disabled=false;
+    }catch(e){pendingImportRows=[];alert(e.message);input.value="";}
+  };
+  reader.onerror=()=>alert("Could not read this file.");
+  reader.readAsText(file);
+}
+async function submitImportData(){
+  const rows=pendingImportRows;if(!rows.length)return;
+  const button=document.getElementById("import-submit");button.disabled=true;button.textContent="Importing…";
+  try{
+    const result=await apiRequest("/api/admin/import",{method:"POST",body:JSON.stringify({clientId:document.getElementById("import-client").value,dataType:document.getElementById("import-type").value,rows})});
+    alert("Import complete. Received: "+result.received+"; imported: "+result.imported+"; skipped as duplicates: "+result.skipped+".");
+    closeImportModal();await adminRefresh();
+  }catch(e){alert(e.message);button.disabled=false;button.textContent="Import Data";}
+}
+function closeImportModal(){const m=document.getElementById("data-import-modal");if(m)m.remove();pendingImportRows=[];}
+
+function adminUsers(){
+  const users=state.adminOverview?.users||[],clients=state.adminOverview?.clients||[];
+  return title("Users","Create and manage client portal users.",'<button class="btn btn-primary" onclick="openAddUserModal()">+ Add User</button>')
+    + '<div class="card"><div style="overflow-x:auto"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Client</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>'
+    + users.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+esc(clients.find(c=>c.id===u.client_id)?.display_name||"Agency")+'</td><td>'+esc(u.role)+'</td><td>'+esc(u.status)+'</td><td>'+(u.role==="admin"?"":'<button class="btn btn-light" onclick="toggleAdminUser(\''+u.id+'\',\''+u.status+'\')">'+(u.status==="active"?"Deactivate":"Activate")+'</button> <button class="btn btn-light" style="color:var(--red)" onclick="deleteAdminUser(\''+u.id+'\',\''+esc(u.name)+'\')">Delete</button>')+'</td></tr>').join('')
+    + '</tbody></table></div></div>';
+}
+
+async function loadMetaSocialPages(){
+ const clientId=document.getElementById("meta-social-client")?.value;
+ const host=document.getElementById("meta-social-pages");
+ if(!clientId||!host)return;
+ host.innerHTML='<p class="muted">Loading Pages…</p>';
+ try{
+  const d=await apiRequest('/api/meta/social/accounts?clientId='+encodeURIComponent(clientId));
+  host.innerHTML='<p class="muted">'+(d.hasExplicitPermissions?'Saved Page assignments loaded. Check the Pages this client may access, then save.':'No Page assignments saved for this client yet. All Pages are unchecked by default.')+'</p>'+(d.pages||[]).map(p=>'<label style="display:block;padding:10px;border-bottom:1px solid var(--line)"><input type="checkbox" class="meta-social-page" value="'+esc(p.id)+'" '+(p.allowed?'checked':'')+'> <b>'+esc(p.name)+'</b> '+(p.instagramAccount?' · Instagram @'+esc(p.instagramAccount.username||p.instagramAccount.id):'')+'</label>').join('')||'<p>No Pages found. Connect Meta in Integrations first.</p>';
+  host.dataset.clientId=clientId;
+ }catch(e){host.innerHTML='<p class="error-message">'+esc(e.message)+'</p>';}
+}
+async function saveMetaSocialPages(){
+ const clientId=document.getElementById("meta-social-client")?.value, host=document.getElementById("meta-social-pages"), out=document.getElementById("meta-social-result");
+ if(!clientId||host?.dataset.clientId!==clientId){alert('Select a client and load its Pages first.');return;}
+ const allowedPageIds=Array.from(host.querySelectorAll('.meta-social-page:checked')).map(x=>x.value);
+ out.textContent='Saving Page assignments…';
+ try{await apiRequest('/api/meta/social/permissions',{method:'PUT',body:JSON.stringify({clientId,allowedPageIds})});out.textContent='Page assignments saved for this client.';await loadMetaSocialPages();}
+ catch(e){out.textContent=e.message;}
+}
+async function syncMetaSocialPosts(){
+ const clientId=document.getElementById("meta-social-client")?.value, host=document.getElementById("meta-social-pages"), out=document.getElementById("meta-social-result");
+ if(!clientId||host?.dataset.clientId!==clientId){alert('Select a client and load its Pages first.');return;}
+ const pageIds=Array.from(host.querySelectorAll('.meta-social-page:checked')).map(x=>x.value);
+ if(!pageIds.length){out.textContent='No Pages selected. Assign at least one Page and save first.';return;}
+ out.textContent='Syncing assigned Pages…';
+ try{const d=await apiRequest('/api/meta/social/sync',{method:'POST',body:JSON.stringify({clientId,pageIds})});out.textContent='Synced '+d.postsSynced+' posts from '+d.pagesSynced+' assigned Pages.'+(d.warnings?.length?' '+d.warnings.join(' '):'');await loadSocialCalendar();}
+ catch(e){out.textContent=e.message;}
+}
+
+async function loadMetaPermissionAccounts(){
+  const clientId=document.getElementById("meta-permission-client")?.value;
+  const host=document.getElementById("meta-permission-accounts");
+  if(!clientId||!host)return;
+  host.innerHTML='<p class="muted">Loading accessible accounts…</p>';
+  try{
+    const d=await apiRequest('/api/meta/admin/accounts?clientId='+encodeURIComponent(clientId));
+    host.innerHTML=(d.accounts||[]).length
+      ? d.accounts.map(a=>'<label style="display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line)"><input type="checkbox" class="meta-permission-checkbox" value="'+esc(a.id)+'" '+(a.allowed?'checked':'')+'><span><b>'+esc(a.name||a.id)+'</b><div class="muted">'+esc(a.id)+'</div></span></label>').join('')
+      : '<p class="muted">No accessible ad accounts found.</p>';
+    host.dataset.loadedClient=clientId;
+    const note=document.getElementById("meta-permission-note");
+    if(note)note.textContent=d.hasExplicitPermissions?'Saved permissions loaded.':'No permissions saved yet; only the currently selected account is allowed by default.';
+  }catch(e){host.innerHTML='<p class="error-message">'+esc(e.message)+'</p>';}
+}
+async function saveMetaPermissionAccounts(){
+  const clientId=document.getElementById("meta-permission-client")?.value;
+  const host=document.getElementById("meta-permission-accounts");
+  if(!clientId||host?.dataset.loadedClient!==clientId){alert('Load the selected client accounts first.');return;}
+  const allowedAccountIds=Array.from(host.querySelectorAll('.meta-permission-checkbox:checked')).map(x=>x.value);
+  if(!allowedAccountIds.length&&!confirm('No accounts will be available to this client. Continue?'))return;
+  try{
+    await apiRequest('/api/meta/admin/permissions',{method:'PUT',body:JSON.stringify({clientId,allowedAccountIds})});
+    alert('Meta account permissions saved.');
+    await loadAdminIntegrations();
+    render();
+  }catch(e){alert(e.message);}
+}
+/* GOOGLE ADS ADMIN CONNECTION */
+async function loadGoogleAdsPanel(){
+  googleAdsState.loading = true;
+  try{
+    const results = await Promise.all([apiRequest("/api/google-ads/status"),apiRequest("/api/google-ads/client-accounts")]);
+    googleAdsState.status = results[0];
+    googleAdsState.clients = results[1].clients || [];
+    const client = googleAdsState.clients.find(c => String(c.id) === String(googleAdsState.selectedClientId));
+    googleAdsState.selectedAccountIds = (client?.accounts || []).map(a => String(a.customerId));
+    googleAdsState.message = null;
+  }catch(error){ googleAdsState.message = {type:"error",text:error.message || "Unable to load Google Ads status."}; }
+  finally{ googleAdsState.loading = false; }
+}
+async function connectGoogleAds(){
+  try{
+    const data = await apiRequest("/api/google-ads/connect",{method:"POST"});
+    if(!data.success || !data.authorizationUrl) throw new Error(data.message || "Could not start Google Ads authorization.");
+    window.location.href = data.authorizationUrl;
+  }catch(error){ googleAdsState.message = {type:"error",text:error.message || "Unable to start Google Ads connection."}; render(); }
+}
+async function syncGoogleAdsAccounts(){
+  googleAdsState.syncing = true; googleAdsState.message = null; render();
+  try{
+    const data = await apiRequest("/api/google-ads/sync-accounts",{method:"POST"});
+    if(!data.success) throw new Error(data.message || "Account sync failed.");
+    googleAdsState.accounts = data.accounts || [];
+    googleAdsState.message = {type:"ok",text:"Synced " + (data.synced || 0) + " Google Ads account(s)."};
+    await loadGoogleAdsPanel(); googleAdsState.accounts = data.accounts || [];
+  }catch(error){ googleAdsState.message = {type:"error",text:error.message || "Unable to sync Google Ads accounts."}; }
+  finally{ googleAdsState.syncing = false; render(); }
+}
+function googleAdsClientChanged(clientId){
+  googleAdsState.selectedClientId = clientId;
+  const client = googleAdsState.clients.find(c => String(c.id) === String(clientId));
+  googleAdsState.selectedAccountIds = (client?.accounts || []).map(a => String(a.customerId)); render();
+}
+function googleAdsAccountToggled(customerId, checked){
+  const id = String(customerId);
+  if(checked && !googleAdsState.selectedAccountIds.includes(id)) googleAdsState.selectedAccountIds.push(id);
+  if(!checked) googleAdsState.selectedAccountIds = googleAdsState.selectedAccountIds.filter(x => x !== id);
+}
+async function saveGoogleAdsAssignments(){
+  const clientId = googleAdsState.selectedClientId;
+  if(!clientId){alert("Select a client first.");return;}
+  try{
+    await apiRequest("/api/google-ads/client-accounts/"+encodeURIComponent(clientId),{method:"PUT",body:JSON.stringify({customerIds:googleAdsState.selectedAccountIds})});
+    googleAdsState.message = {type:"ok",text:"Google Ads accounts assigned to the selected client."};
+    await loadGoogleAdsPanel();
+  }catch(error){ googleAdsState.message = {type:"error",text:error.message || "Unable to save Google Ads assignments."}; }
+  render();
+}
+function googleAdsPanel(){
+  if(!googleAdsState.status && !googleAdsState.loading) loadGoogleAdsPanel().then(render);
+  const s = googleAdsState.status || {}, clients = googleAdsState.clients || [], accounts = googleAdsState.accounts || [];
+  const message = googleAdsState.message ? '<div class="error-message" style="'+(googleAdsState.message.type==="ok"?'color:var(--green);background:#eaf7ef;border-color:#cdebd8;':'')+'">'+esc(googleAdsState.message.text)+'</div>' : '';
+  const statusText = googleAdsState.loading ? "Checking…" : s.connected ? "Connected" : "Not connected";
+  return '<div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Google Ads</h3><span class="badge '+(s.connected?'green':'orange')+'">'+esc(statusText)+'</span></div>'
+    + '<p class="muted">Connect your Google Ads Manager Account, sync accessible accounts, and assign each ad account to the correct AgencyOS client.</p>'+message
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-primary" onclick="connectGoogleAds()" '+(googleAdsState.loading?'disabled':'')+'>'+(s.connected?'Reconnect Google Ads':'Connect Google Ads')+'</button>'
+    + '<button class="btn btn-light" onclick="syncGoogleAdsAccounts()" '+(!s.connected||googleAdsState.syncing?'disabled':'')+'>'+(googleAdsState.syncing?'Syncing accounts…':'Sync accounts')+'</button>'
+    + '<button class="btn btn-light" onclick="loadGoogleAdsPanel().then(render)">Refresh status</button></div>'
+    + '<p class="muted" style="font-size:12px">API version: '+esc(s.apiVersion||"—")+' · Developer token: '+(s.developerTokenConfigured?'Configured':'Not configured')+' · Manager ID: '+esc(s.managerCustomerId||"Not configured")+'</p>'
+    + '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h4>Assign Google Ads accounts to clients</h4>'
+    + '<div class="field"><label for="google-ads-client">Client</label><select id="google-ads-client" onchange="googleAdsClientChanged(this.value)" style="width:100%;max-width:560px;padding:12px;border:1px solid var(--line);border-radius:9px"><option value="">Select client…</option>'
+    + clients.map(cl=>'<option value="'+esc(cl.id)+'" '+(String(googleAdsState.selectedClientId)===String(cl.id)?'selected':'')+'>'+esc(cl.display_name)+' ('+esc(cl.client_code||"")+')</option>').join('')+'</select></div>'
+    + (accounts.length ? '<div style="display:grid;gap:8px;max-width:700px">'+accounts.map(a=>'<label style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px"><input type="checkbox" value="'+esc(a.customer_id||a.customerId)+'" '+(googleAdsState.selectedAccountIds.includes(String(a.customer_id||a.customerId))?'checked':'')+' onchange="googleAdsAccountToggled(this.value,this.checked)"> <span><b>'+esc(a.customer_name||a.name||a.customerId)+'</b><br><small class="muted">ID: '+esc(a.customer_id||a.customerId)+' · '+esc(a.currency_code||a.currency||"Currency unavailable")+(a.is_manager?' · Manager account':'')+'</small></span></label>').join('')+'</div>' : '<p class="muted">No synced accounts yet. Connect Google Ads, then click “Sync accounts”.</p>')
+    + '<div style="margin-top:14px"><button class="btn btn-primary" onclick="saveGoogleAdsAssignments()" '+(!googleAdsState.selectedClientId?'disabled':'')+'>Save client assignments</button></div>'
+    + '<p class="muted" style="font-size:12px;margin-top:12px">Only accounts retrieved by the Manager Account sync can be assigned here.</p></div>';
+}
+
+function adminIntegrations(){
+  const rows=state.adminIntegrations?.integrations||[];
+  const clients=state.adminOverview?.clients||[];
+  if(!state.adminIntegrations) loadAdminIntegrations().then(render);
+  return title("Integrations","Manage Google Ads, Meta connections, client account permissions, and organic social content.")
+    + googleAdsPanel()
+    + '<div class="card"><h3>Connect or Reconnect Meta</h3><p class="muted">Choose the client that should own this Meta connection, then authorize the Facebook account in the popup. Reconnect to grant newly requested Page and Instagram permissions.</p><div class="field"><label for="meta-connect-client">Client for this connection</label><select id="meta-connect-client" style="width:100%;max-width:560px;padding:12px;border:1px solid var(--line);border-radius:9px"><option value="">Select client…</option>' + clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.display_name)+' ('+esc(c.client_code)+')</option>').join('') + '</select></div><button class="btn btn-primary" onclick="(function(){const id=document.getElementById(\'meta-connect-client\').value;if(!id){alert(\'Select a client first.\');return;}connectMeta(id);})()">Connect / Reconnect Meta</button></div>'
+    + '<div class="card"><h3>Meta Ad Account Permissions</h3><p class="muted">Select a client, load the accounts available through its Meta connection, and check only the accounts it may access.</p>'
+    + '<div class="field"><label for="meta-permission-client">Client</label><select id="meta-permission-client" onchange="loadMetaPermissionAccounts()" style="width:100%;max-width:560px;padding:12px;border:1px solid var(--line);border-radius:9px"><option value="">Select client…</option>'
+    + clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.display_name)+' ('+esc(c.client_code)+')</option>').join('')
+    + '</select></div><p id="meta-permission-note" class="muted"></p><div id="meta-permission-accounts" style="max-width:650px"></div><div style="margin-top:16px"><button class="btn btn-primary" onclick="saveMetaPermissionAccounts()">Save Account Permissions</button></div></div>'
+    + '<div class="card"><h3>Facebook & Instagram Organic Posts</h3><p class="muted">Choose a client, load Pages from the connected Meta account, then sync available published and scheduled posts.</p><div class="field"><label for="meta-social-client">Client</label><select id="meta-social-client" onchange="loadMetaSocialPages()" style="width:100%;max-width:560px;padding:12px;border:1px solid var(--line);border-radius:9px"><option value="">Select client…</option>' + clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.display_name)+'</option>').join('') + '</select></div><div id="meta-social-pages"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-light" onclick="saveMetaSocialPages()">Save Page Permissions</button><button class="btn btn-primary" onclick="syncMetaSocialPosts()">Sync Assigned Pages & Posts</button></div><p id="meta-social-result" class="muted"></p></div>'
+    + '<div class="card"><h3>Connection Status</h3><div style="overflow-x:auto"><table class="table"><thead><tr><th>Client</th><th>Meta account</th><th>Status</th><th>Last synced</th><th>Token expiry</th><th>Action</th></tr></thead><tbody>'
+    + rows.map(r=>'<tr><td><b>'+esc(clients.find(c=>c.id===r.client_id)?.display_name||r.client_id)+'</b></td><td>'+esc(r.ad_account_name||r.ad_account_id||"—")+'</td><td>'+esc(r.status||"—")+'</td><td>'+esc(r.last_synced_at?new Date(r.last_synced_at).toLocaleString("en-IN"):"Never")+'</td><td>'+esc(r.token_expires_at?new Date(r.token_expires_at).toLocaleDateString("en-IN"):"—")+'</td><td>'+(r.status==="active"||r.status==="expired"?'<button class="btn btn-light" data-client-id="'+esc(r.client_id)+'" onclick="disconnectMeta(this.dataset.clientId)">Disconnect</button>':'<span class="muted">—</span>')+'</td></tr>').join('')
+    + (rows.length?"":"<tr><td colspan=\"6\" class=\"muted\">No Meta connections yet.</td></tr>")
+    + '</tbody></table></div></div>';
+}
+
+function dashboard(){
+
+  const client = state.client?.display_name || "AgencyOS";
+  const d = state.dashboard;
+  const m = d?.metrics || {};
+  const campaignsList = d?.campaigns || [];
+
+  // Spend by campaign (real rows only)
+  const spendRows = [...campaignsList]
+    .filter(c => Number(c.spend) > 0)
+    .sort((x, y) => Number(y.spend) - Number(x.spend))
+    .slice(0, 6);
+  const maxSpend = spendRows.length ? Number(spendRows[0].spend) : 0;
+
+  // Leads by platform (real rows only)
+  const byPlatform = {};
+  campaignsList.forEach(c => {
+    const k = c.platform || "other";
+    byPlatform[k] = (byPlatform[k] || 0) + Number(c.leads || 0);
+  });
+  const platformRows = Object.entries(byPlatform).sort((x, y) => y[1] - x[1]);
+  const maxPlatform = platformRows.length ? platformRows[0][1] : 0;
+  const platformName = k => ({ meta:"Meta Ads", google:"Google Ads" }[k] || k);
+
+  const kpi = (label, value, sub) => `
+    <div class="card kpi">
+      <div class="label">${label}</div>
+      <div class="value">${value}</div>
+      <div class="muted" style="font-size:12px">${sub || "&nbsp;"}</div>
+    </div>`;
+
+  return title(
+    `Welcome, ${esc(client)} 👋`,
+    "Your marketing performance at a glance.",
+    `<button class="btn btn-light" onclick="go('Campaigns')">${esc(rangeLabel())}</button>`
+  )
+  + dataBanner()
+  + `
+    <div class="grid kpi-grid">
+      ${kpi("Total Ad Spend", fmtMoney(m.totalSpend), `${fmtNum(m.totalImpressions)} impressions`)}
+      ${kpi("Clicks", fmtNum(m.totalClicks), `CTR ${fmtPct(m.ctr)}`)}
+      ${kpi("Total Leads", fmtNum(m.totalLeads), m.cpl === null || m.cpl === undefined ? "No lead data" : `CPL ${fmtMoney(m.cpl)}`)}
+      ${kpi("ROAS", m.roas === null || m.roas === undefined ? "—" : `${Number(m.roas).toFixed(2)}×`, m.roas === null || m.roas === undefined ? "No revenue data" : "Reported by Meta")}
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-head">
+        <div><h3>Google Ads Performance</h3><div class="muted">Last 30 days · Google Ads reporting API</div></div>
+        <button class="btn btn-light" onclick="loadDashboard().then(render)">Refresh Google Ads</button>
+      </div>
+      ${state.googleDashboardError ? `<div class="error-message">${esc(state.googleDashboardError)}</div>` : ""}
+      ${(() => {
+        const rows = state.googleDashboardData?.campaigns || [];
+        const total = key => rows.reduce((sum, row) => sum + Number(row[key] || 0), 0);
+        if (!rows.length) return `<div class="muted" style="padding:16px 0">${state.googleDashboardData?.connected === false ? "No Google Ads account is assigned to this client." : "No Google Ads campaign data returned for the last 30 days."}</div>`;
+        const spend = total("spend"), impressions = total("impressions"), clicks = total("clicks"), conversions = total("conversions");
+        return `<div class="grid four">${kpi("Google Ads Spend", fmtMoney(spend), "Last 30 days")}${kpi("Google Ads Impressions", fmtNum(impressions), "Last 30 days")}${kpi("Google Ads Clicks", fmtNum(clicks), impressions ? "CTR " + fmtPct(clicks / impressions * 100) : "No impressions")}${kpi("Google Ads Conversions", fmtNum(conversions), "Last 30 days")}</div>`;
+      })()}
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid two">
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Spend by Campaign</h3>
+          <span class="badge purple">${esc(rangeLabel())}</span>
+        </div>
+        ${spendRows.length
+          ? spendRows.map(c => bar(esc(c.campaign_name), fmtMoney(c.spend), Math.max(4, Number(c.spend) / maxSpend * 100), "var(--green)")).join("")
+          : `<div class="muted" style="padding:24px 0">No spend recorded for this period.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Leads by Channel</h3>
+          <span style="color:var(--muted);font-size:12px">Leads</span>
+        </div>
+        ${maxPlatform > 0
+          ? platformRows.map(([k, v]) => bar(esc(platformName(k)), fmtNum(v), Math.max(4, v / maxPlatform * 100), "var(--purple)")).join("")
+          : `<div class="muted" style="padding:24px 0">No leads reported yet. Campaigns that are not lead-generation campaigns will not show leads.</div>`}
+      </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card hero">
+      <div class="section-head">
+        <div>
+          <h3>Marketing Snapshot</h3>
+          <div class="muted">${esc(d?.meta?.adAccountName || client)}${d?.dataSource === "manual" ? " · sample data" : ""}</div>
+        </div>
+        <button class="btn" style="background:#fff;color:var(--purple)" onclick="go('Reports')">View Reports</button>
+      </div>
+      <div class="metric-row">
+        <div class="metric">Campaign-reported leads<b>${fmtNum(m.totalLeads)}</b><small>Platform-reported total; not individual contacts</small></div>
+        <div class="metric">CPL<b>${fmtMoney(m.cpl)}</b></div>
+        <div class="metric">Conversion Rate<b>${fmtPct(m.conversionRate)}</b></div>
+      </div>
+    </div>
+  `;
+}
+
+
+/* =========================================================
+   BAR
+   ========================================================= */
+
+function bar(
+  name,
+  value,
+  percent,
+  color
+){
+
+  return `
+
+    <div style="margin:17px 0">
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        font-size:12px;
+        margin-bottom:6px
+      ">
+
+        <span>${name}</span>
+
+        <b>${value}</b>
+
+      </div>
+
+      <div style="
+        height:8px;
+        background:#eef0f3;
+        border-radius:8px
+      ">
+
+        <div style="
+          height:8px;
+          width:${percent}%;
+          background:${color};
+          border-radius:8px
+        "></div>
+
+      </div>
+
+    </div>
+
+  `;
+}
+
+
+/* =========================================================
+   CAMPAIGNS
+   ========================================================= */
+
+function metaConnectionBar(){
+
+  const st = state.meta.status;
+  const conn = st?.connection;
+  const msg = state.meta.message;
+  const presets = [
+    ["last_7d","Last 7 days"],["last_14d","Last 14 days"],["last_30d","Last 30 days"],
+    ["last_90d","Last 90 days"],["this_month","This month"],["last_month","Last month"]
+  ];
+
+  let body;
+  if(!st){
+    body = `<span class="muted">Checking Meta connection…</span>`;
+  } else if(!st.connected){
+    body = `
+      <span>${st.expired
+        ? "Your Meta connection expired. Please reconnect."
+        : "No Meta ad account is connected."}</span>
+      <button class="btn btn-primary" onclick="connectMeta()">
+        ${st.expired ? "Reconnect Meta" : "Connect Meta"}
+      </button>`;
+  } else {
+    const accounts = state.meta.accounts?.accounts;
+    body = `
+      <span>
+        <b>${esc(conn.ad_account_name || conn.ad_account_id || "No ad account selected")}</b>
+        ${conn.ad_account_id ? `<span class="muted"> · ${esc(conn.ad_account_id)}</span>` : ""}
+        <br><span class="muted" style="font-size:12px">
+          ${conn.last_synced_at ? `Last synced ${esc(new Date(conn.last_synced_at).toLocaleString("en-IN"))}` : "Never synced"}
+        </span>
+      </span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        ${accounts ? `
+          <select onchange="selectAdAccount(this.value)" style="padding:8px;border:1px solid var(--line);border-radius:8px">
+            <option value="">Choose ad account…</option>
+            ${accounts.map(a => `<option value="${esc(a.id)}" ${a.id === conn.ad_account_id ? "selected" : ""}>${esc(a.name)} (${esc(a.id)})</option>`).join("")}
+          </select>` : `<button class="btn btn-light" onclick="loadMetaAccounts()">Change account</button>`}
+        <select onchange="setDatePreset(this.value)" style="padding:8px;border:1px solid var(--line);border-radius:8px">
+          ${presets.map(([v,l]) => `<option value="${v}" ${v === state.meta.datePreset ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
+        <button class="btn btn-primary" ${state.meta.syncing || !conn.ad_account_id ? "disabled" : ""} onclick="syncMeta()">
+          ${state.meta.syncing ? "Syncing…" : "Sync now"}
+        </button>
+        <button class="btn btn-light" onclick="disconnectMeta()" title="Disconnect this client's Meta connection">Disconnect Meta</button>
+      </span>`;
+  }
+
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">${body}</div>
+      ${msg ? `<div style="margin-top:10px;font-size:13px;color:${msg.type === "error" ? "#c0392b" : "#2E8B57"}">${esc(msg.text)}</div>` : ""}
+    </div>`;
+}
+
+function metaCampaigns(){
+
+  const d = state.dashboard;
+  const m = d?.metrics || {};
+  const rows = d?.campaigns || [];
+
+  const kpi = (label, value) => `
+    <div class="card kpi">
+      <div class="label">${label}</div>
+      <div class="value">${value}</div>
+    </div>`;
+
+  return title(
+    "Meta Ads",
+    "Track Meta Ads campaign performance."
+  )
+  + metaConnectionBar()
+  + dataBanner()
+  + `
+    <div class="card hero">
+      <div class="section-head">
+        <div>
+          <h3>Total Spend</h3>
+          <div class="muted">${esc(rangeLabel())}</div>
+        </div>
+        <b style="font-size:28px">${fmtMoney(m.totalSpend)}</b>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid three">
+      ${kpi("Impressions", fmtNum(m.totalImpressions))}
+      ${kpi("Clicks", fmtNum(m.totalClicks))}
+      ${kpi("Leads", fmtNum(m.totalLeads))}
+      ${kpi("CPL", fmtMoney(m.cpl))}
+      ${kpi("CTR", fmtPct(m.ctr))}
+      ${kpi("CPC", fmtMoney(m.cpc))}
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <div class="section-head">
+        <h3>Campaigns</h3>
+        ${d?.dataSource === "meta" ? `<span class="badge green">Synced from Meta</span>` : ""}
+      </div>
+      ${rows.length ? `
+      <div style="overflow-x:auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Campaign</th><th>Status</th><th>Objective</th>
+            <th>Spend</th><th>Impressions</th><th>Clicks</th>
+            <th>CTR</th><th>Leads</th><th>CPL</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[...rows].sort((a, b) => Number(b.spend || 0) - Number(a.spend || 0)).map(c => `
+            <tr>
+              <td>${esc(c.campaign_name)}</td>
+              <td><span class="badge ${String(c.status).toLowerCase() === "active" ? "green" : "orange"}">${esc(c.status || "—")}</span></td>
+              <td>${esc(String(c.objective || "—").replace(/^OUTCOME_/, "").replace(/_/g, " "))}</td>
+              <td>${fmtMoney(c.spend)}</td>
+              <td>${fmtNum(c.impressions)}</td>
+              <td>${fmtNum(c.clicks)}</td>
+              <td>${fmtPct(c.ctr)}</td>
+              <td>${Number(c.leads) > 0 ? fmtNum(c.leads) : "—"}</td>
+              <td>${fmtMoney(c.cpl)}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+      </div>` : `<div class="muted" style="padding:24px 0">No campaigns yet. Connect Meta and click “Sync now”.</div>`}
+    </div>
+  `;
+}
+
+
+
+
+async function applyGoogleAdsComparisonDates(){
+  const start=document.getElementById("google-comparison-start")?.value||"";
+  const end=document.getElementById("google-comparison-end")?.value||"";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)){alert("Please select both dates.");return;}
+  if(start>end){alert("Start date must be on or before end date.");return;}
+  googleAdsReportState.startDate=start;
+  googleAdsReportState.endDate=end;
+  await loadGoogleAdsCampaigns();
+}
+
+async function loadGoogleAdsCampaigns(){
+  if(googleAdsReportState.loading) return;
+  googleAdsReportState.loading = true;
+  googleAdsReportState.error = "";
+  render();
+  try{
+    const now = new Date(), start = new Date(now);
+    start.setDate(start.getDate()-29);
+    const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const range = state.dashboard?.dateRange || {};
+    const startDate = /^\d{4}-\d{2}-\d{2}$/.test(googleAdsReportState.startDate || "") ? googleAdsReportState.startDate : (/^\d{4}-\d{2}-\d{2}$/.test(range.start || "") ? range.start : iso(start));
+    const endDate = /^\d{4}-\d{2}-\d{2}$/.test(googleAdsReportState.endDate || "") ? googleAdsReportState.endDate : (/^\d{4}-\d{2}-\d{2}$/.test(range.stop || "") ? range.stop : iso(now));
+    googleAdsReportState.startDate = startDate;
+    googleAdsReportState.endDate = endDate;
+    const clientId = state.client?.id || state.user?.clientId;
+    if(!clientId) throw new Error("Your portal user is not linked to a client. Ask the agency administrator to check your client access.");
+    const query = "?clientId="+encodeURIComponent(clientId)+"&startDate="+encodeURIComponent(startDate)+"&endDate="+encodeURIComponent(endDate);
+    const startMs = new Date(startDate+"T00:00:00").getTime(), endMs = new Date(endDate+"T00:00:00").getTime();
+    const days = Math.max(1, Math.round((endMs-startMs)/86400000)+1);
+    const isoDate = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const prevQuery = "?clientId="+encodeURIComponent(clientId)+"&startDate="+isoDate(new Date(startMs-days*86400000))+"&endDate="+isoDate(new Date(startMs-86400000));
+    const [campaignResult, assetResult, keywordResult, searchResult, negativeResult, diagnosticResult, comparisonResult, callsResult] = await Promise.allSettled([
+      apiRequest("/api/google-ads/campaigns"+query),
+      apiRequest("/api/google-ads/assets"+query),
+      apiRequest("/api/google-ads/keywords"+query),
+      apiRequest("/api/google-ads/search-terms"+query),
+      apiRequest("/api/google-ads/negative-keywords?clientId="+encodeURIComponent(clientId)),
+      apiRequest("/api/google-ads/diagnostics?clientId="+encodeURIComponent(clientId)),
+      apiRequest("/api/google-ads/campaigns"+prevQuery),
+      apiRequest("/api/google-ads/calls"+query)
+    ]);
+    if(campaignResult.status === "rejected") throw campaignResult.reason;
+    googleAdsReportState.data = campaignResult.value;
+    googleAdsReportState.assetsData = assetResult.status === "fulfilled" ? assetResult.value : null;
+    googleAdsReportState.assetError = assetResult.status === "rejected" ? (assetResult.reason?.message || "Asset data is temporarily unavailable.") : "";
+    googleAdsReportState.keywordsData = keywordResult.status === "fulfilled" ? keywordResult.value : null;
+    googleAdsReportState.keywordError = keywordResult.status === "rejected" ? (keywordResult.reason?.message || "Keyword data unavailable.") : "";
+    googleAdsReportState.searchData = searchResult.status === "fulfilled" ? searchResult.value : null;
+    googleAdsReportState.searchError = searchResult.status === "rejected" ? (searchResult.reason?.message || "Search terms unavailable.") : "";
+    googleAdsReportState.negativeData = negativeResult.status === "fulfilled" ? negativeResult.value : null;
+    googleAdsReportState.negativeError = negativeResult.status === "rejected" ? (negativeResult.reason?.message || "Negative keywords unavailable.") : "";
+    googleAdsReportState.diagnosticsData = diagnosticResult.status === "fulfilled" ? diagnosticResult.value : null;
+    googleAdsReportState.diagnosticsError = diagnosticResult.status === "rejected" ? (diagnosticResult.reason?.message || "Diagnostics unavailable.") : "";
+    googleAdsReportState.comparisonData = comparisonResult.status === "fulfilled" ? comparisonResult.value : null;
+    googleAdsReportState.callsData = callsResult.status === "fulfilled" ? callsResult.value : null;
+    googleAdsReportState.callsError = callsResult.status === "rejected" ? (callsResult.reason?.message || "Call data unavailable.") : "";
+  }catch(error){
+    googleAdsReportState.error = error.message || "Unable to load Google Ads campaigns.";
+    googleAdsReportState.data = null;
+  }finally{
+    googleAdsReportState.loading = false;
+    render();
+  }
+}
+
+function googleAdsTrendCharts(rows){
+  const byDate = {};
+  rows.forEach(r=>{
+    const d=String(r.date||""); if(!d)return;
+    if(!byDate[d])byDate[d]={date:d,spend:0,clicks:0,impressions:0,conversions:0,conversionValue:0};
+    byDate[d].spend+=Number(r.spend||0);
+    byDate[d].clicks+=Number(r.clicks||0);
+    byDate[d].impressions+=Number(r.impressions||0);
+    byDate[d].conversions+=Number(r.conversions||0);
+    byDate[d].conversionValue+=Number(r.conversionValue||0);
+  });
+  const points=Object.values(byDate).sort((a,b)=>a.date.localeCompare(b.date)).slice(-14);
+  if(!points.length)return '<div class="empty" style="padding:24px">Chart data will appear when Google Ads returns daily performance.</div>';
+  const specs=[
+    {key:"clicks",label:"Clicks",color:"#2878e8",format:v=>fmtNum(v)},
+    {key:"impressions",label:"Impressions",color:"#16a085",format:v=>fmtNum(v)},
+    {key:"spend",label:"Cost",color:"#e67e22",format:v=>fmtMoney(v)},
+    {key:"conversionValue",label:"Conversion value",color:"#8e44ad",format:v=>fmtMoney(v)}
+  ];
+  return '<div class="grid two" style="gap:18px">'+specs.map(spec=>{
+    const max=Math.max(1,...points.map(p=>p[spec.key]));
+    const linePoints=points.map((p,i)=>{
+      const x=20+(i*(260/Math.max(1,points.length-1)));
+      const y=104-(p[spec.key]/max*78);
+      return x.toFixed(1)+','+y.toFixed(1);
+    }).join(' ');
+    return '<div style="border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>'+spec.label+'</b><span class="muted" style="font-size:12px">Daily · last '+points.length+' dates</span></div><svg viewBox="0 0 300 132" role="img" aria-label="'+spec.label+' trend chart" style="width:100%;height:auto;margin-top:8px"><line x1="20" y1="26" x2="280" y2="26" stroke="var(--line)"/><line x1="20" y1="65" x2="280" y2="65" stroke="var(--line)"/><line x1="20" y1="104" x2="280" y2="104" stroke="var(--line)"/><polyline points="'+linePoints+'" fill="none" stroke="'+spec.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+points.map((p,i)=>{const x=20+(i*(260/Math.max(1,points.length-1)));const y=104-(p[spec.key]/max*78);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+spec.color+'"><title>'+esc(p.date+' · '+spec.label+': '+spec.format(p[spec.key]))+'</title></circle>';}).join('')+'</svg><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>'+esc(points[0].date)+'</span><span>'+esc(points[points.length-1].date)+'</span></div></div>';
+  }).join('')+'</div>';
+}
+
+function downloadGoogleAdsCsv(kind){
+  const map={campaigns:googleAdsReportState.data?.campaigns||[],keywords:googleAdsReportState.keywordsData?.keywords||[],searchTerms:googleAdsReportState.searchData?.searchTerms||[],negativeKeywords:googleAdsReportState.negativeData?.negativeKeywords||[]};
+  const rows=map[kind]||[]; if(!rows.length){alert('No rows available to export yet.');return;}
+  const keys=[...new Set(rows.flatMap(row=>Object.keys(row)))];
+  const cell=value=>'\"'+String(value==null?'':value).replace(/\"/g,'\"\"')+'\"';
+  const csv=[keys.map(cell).join(','),...rows.map(row=>keys.map(key=>cell(row[key])).join(','))].join('\\r\\n');
+  const link=document.createElement('a');link.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv);link.download='google-ads-'+kind+'-'+(googleAdsReportState.startDate||'report')+'-'+(googleAdsReportState.endDate||'')+'.csv';document.body.appendChild(link);link.click();link.remove();
+}
+function googleAdsSubtab(tab){
+  const panels=[...document.querySelectorAll("[data-google-subtab]")];
+  const selected=panels.filter(el=>el.dataset.googleSubtab===tab);
+  panels.forEach(el=>{el.style.display="none";});
+  selected.forEach(el=>{
+    el.style.display="";
+    let parent=el.parentElement;
+    while(parent){
+      if(parent.matches && parent.matches("[data-google-subtab]")) parent.style.display="";
+      parent=parent.parentElement;
+    }
+  });
+  document.querySelectorAll("[data-google-tab]").forEach(el=>{el.classList.toggle("active",el.dataset.googleTab===tab);});
+  window.googleAdsActiveSubtab=tab;
+}
+function googleAdsCampaigns(){
+  if(!googleAdsReportState.data && !googleAdsReportState.loading && !googleAdsReportState.error) setTimeout(loadGoogleAdsCampaigns,0);
+  const data=googleAdsReportState.data, rows=data?.campaigns||[], assetData=googleAdsReportState.assetsData, assets=assetData?.assets||[];
+  const sum=key=>rows.reduce((n,r)=>n+Number(r[key]||0),0);
+  const impressions=sum("impressions"),clicks=sum("clicks"),spend=sum("spend"),conversions=sum("conversions"),conversionValue=sum("conversionValue");
+  const ctr=impressions?clicks/impressions*100:0,cpc=clicks?spend/clicks:0;
+  const kpi=(label,value)=>'<div class="card kpi"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div></div>';
+  const error=googleAdsReportState.error?'<div class="error-message" style="margin:14px 0">'+esc(googleAdsReportState.error)+'</div>':"";
+  const notice=data&&data.connected===false?'<div class="card empty" style="margin-bottom:16px">'+esc(data.message||"No Google Ads account is assigned to this client. Ask the agency administrator to assign an account in Integrations.")+'</div>':"";
+  const refresh='<button class="btn btn-light" onclick="googleAdsReportState.data=null;googleAdsReportState.assetsData=null;googleAdsReportState.error=\'\';googleAdsReportState.assetError=\'\';loadGoogleAdsCampaigns()" '+(googleAdsReportState.loading?'disabled':'')+'>'+(googleAdsReportState.loading?'Loading…':'Refresh report')+'</button>';
+  const assetWarning=googleAdsReportState.assetError?'<div class="error-message">'+esc('Campaign data loaded, but asset data could not be loaded: '+googleAdsReportState.assetError)+'</div>':(assetData?.warnings?.length?'<p class="muted" style="font-size:12px">'+esc(assetData.warnings.join(' · '))+'</p>':"");
+  const assetRows=assets.slice().sort((a,b)=>Number(b.impressions||0)-Number(a.impressions||0));
+  const tabs='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px">'+[["overview","Overview"],["keywords","Keywords"],["daily","Spending per Day"],["assets","Assets"],["calls","Calls"],["comparison","Period Comparison"],["diagnostics","Account Diagnostics"]].map(([key,label])=>'<button type="button" data-google-tab="'+key+'" class="btn btn-light" onclick="googleAdsSubtab(\''+key+'\')">'+label+'</button>').join("")+'</div>';
+  setTimeout(()=>googleAdsSubtab(window.googleAdsActiveSubtab||"overview"),0);
+  return title("Google Ads","Campaign, asset and performance analytics.")
+    +error+notice+tabs
+    +'<div data-google-subtab="overview"><div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3>Report controls</h3><div class="muted">Select reporting dates and export your data.</div></div>'+refresh+'</div><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px"><label>Start date<input type="date" value="'+esc(googleAdsReportState.startDate||"")+'" onchange="googleAdsReportState.startDate=this.value;googleAdsReportState.data=null;loadGoogleAdsCampaigns()"></label><label>End date<input type="date" value="'+esc(googleAdsReportState.endDate||"")+'" onchange="googleAdsReportState.endDate=this.value;googleAdsReportState.data=null;loadGoogleAdsCampaigns()"></label><button class="btn btn-light" onclick="downloadGoogleAdsCsv(&#39;campaigns&#39;)">Export campaigns CSV</button><button class="btn btn-light" onclick="downloadGoogleAdsCsv(&#39;keywords&#39;)">Export keywords CSV</button><button class="btn btn-light" onclick="downloadGoogleAdsCsv(&#39;searchTerms&#39;)">Export search terms CSV</button></div></div>'
+    +'<div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3>Google Ads Performance</h3><div class="muted">'+esc(googleAdsReportState.startDate||"Last 30 days")+' to '+esc(googleAdsReportState.endDate||"")+'</div></div></div>'
+    +(googleAdsReportState.loading?'<div class="muted" style="padding:18px 0">Loading Google Ads campaign and asset data…</div>':"")
+    +'<div class="grid three">'+kpi("Cost",fmtMoney(spend))+kpi("Impressions",fmtNum(impressions))+kpi("Clicks",fmtNum(clicks))+kpi("Conversions",fmtNum(conversions))+kpi("CTR",fmtPct(ctr))+kpi("Avg. CPC",fmtMoney(cpc))+kpi("Conversion value",fmtMoney(conversionValue))+kpi("Conv. value / cost",(spend? (conversionValue/spend).toFixed(2):"0.00"))+'</div></div>'
+    +'</div>'
+    +'<div data-google-subtab="daily"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Performance trends</h3><span class="badge green">Live API data</span></div>'+googleAdsTrendCharts(rows)+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="overview"><div class="grid two" style="margin-bottom:16px"><div class="card"><div class="section-head"><h3>Conversion value / cost</h3></div><div style="font-size:30px;font-weight:700">'+(spend?(conversionValue/spend).toFixed(2):"0.00")+'</div><p class="muted">Conversion value divided by ad cost for this date range.</p></div>'
+    +'<div class="card"><h3>Performance snapshot</h3><div class="grid" style="gap:12px;margin-top:16px">'
+    +[['Clicks',clicks],['Impressions',impressions],['Conversions',conversions]].map(([label,value])=>'<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>'+label+'</span><b>'+fmtNum(value)+'</b></div><div style="height:8px;background:#eef1f4;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,(Number(value)/(Math.max(clicks,impressions,conversions,1)))*100)+'%;background:var(--green);border-radius:20px"></div></div></div>').join('')
+    +'</div><p class="muted" style="font-size:12px">Bars compare the relative totals for this date range.</p></div></div>'
+    +'</div>'
+    +'<div data-google-subtab="overview"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Google Ads Campaigns</h3><span class="badge '+(data?.connected?'green':'orange')+'">'+(data?.connected?'Live API data':'Waiting for account assignment')+'</span></div>'
+    +(rows.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Campaign</th><th>Status</th><th>Channel</th><th>Date</th><th>Spend</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Conversions</th><th>Avg. CPC</th></tr></thead><tbody>'+rows.map(c=>'<tr><td>'+esc(c.campaignName||"—")+'<div class="muted">'+esc(c.customerName||"")+'</div></td><td><span class="badge '+(c.campaignStatus==="ENABLED"?'green':'orange')+'">'+esc(c.campaignStatus||"—")+'</span></td><td>'+esc(String(c.channel||"—").replace(/_/g," "))+'</td><td>'+esc(c.date||"—")+'</td><td>'+fmtMoney(c.spend)+'</td><td>'+fmtNum(c.impressions)+'</td><td>'+fmtNum(c.clicks)+'</td><td>'+fmtPct(c.ctr)+'</td><td>'+fmtNum(c.conversions)+'</td><td>'+fmtMoney(c.averageCpc)+'</td></tr>').join("")+'</tbody></table></div>':(data?.connected&&!googleAdsReportState.loading?'<div class="muted" style="padding:24px 0">No campaign activity was returned for this date range.</div>':""))
+    +'</div>'
+    +'</div>'
+    +'<div data-google-subtab="assets"><div class="card"><div class="section-head"><div><h3>Google Ads Asset Performance</h3><p class="muted" style="margin:5px 0 0">Creative assets returned by the Google Ads API, including asset type, performance label and engagement.</p></div><span class="badge '+(assetData?.connected?'green':'orange')+'">'+(assetData?.connected?'Asset API data':'Awaiting asset data')+'</span></div>'
+    +assetWarning
+    +(assetRows.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Asset</th><th>Campaign / Asset group</th><th>Type</th><th>Performance</th><th>Status</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Spend</th><th>Conversions</th></tr></thead><tbody>'+assetRows.slice(0,100).map(a=>'<tr><td>'+esc(a.text||a.assetId||"Image / media asset")+(a.imageUrl?'<div><a href="'+esc(a.imageUrl)+'" target="_blank" rel="noopener">Preview image</a></div>':"")+'</td><td>'+esc(a.campaignName||"—")+'<div class="muted">'+esc(a.assetGroupName||"")+'</div></td><td>'+esc(String(a.fieldType||a.assetType||"—").replace(/_/g," "))+'</td><td>'+esc(String(a.performanceLabel||"—").replace(/_/g," "))+'</td><td>'+esc(a.status||"—")+'</td><td>'+fmtNum(a.impressions)+'</td><td>'+fmtNum(a.clicks)+'</td><td>'+fmtPct(a.ctr)+'</td><td>'+fmtMoney(a.spend)+'</td><td>'+fmtNum(a.conversions)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="muted" style="padding:24px 0">'+(googleAdsReportState.loading?'Loading assets…':'No Performance Max asset rows were returned for this date range. Asset-group reporting is currently supported by this table; other Google Ads asset formats may not appear here.')+'</div>')
+    +'</div>'
+        +'<div data-google-subtab="comparison"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Date-wise comparison</h3><span class="badge">Select date range</span></div>'
+    +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0 18px">'
+    +'<div class="field"><label for="google-comparison-start">Start date</label><input id="google-comparison-start" type="date" value="'+esc(googleAdsReportState.startDate||"")+'" max="'+esc(googleAdsReportState.endDate||"")+'" onchange="googleAdsReportState.startDate=this.value"></div>'
+    +'<div class="field"><label for="google-comparison-end">End date</label><input id="google-comparison-end" type="date" value="'+esc(googleAdsReportState.endDate||"")+'" min="'+esc(googleAdsReportState.startDate||"")+'" onchange="googleAdsReportState.endDate=this.value"></div>'
+    +'<button class="btn btn-primary" onclick="applyGoogleAdsComparisonDates()">Compare dates</button></div>'
+    +(()=>{const prev=googleAdsReportState.comparisonData?.campaigns||[];const total=(arr,key)=>arr.reduce((n,r)=>n+Number(r[key]||0),0);const curr={spend,clicks,impressions,conversions};const prior={spend:total(prev,"spend"),clicks:total(prev,"clicks"),impressions:total(prev,"impressions"),conversions:total(prev,"conversions")};return '<div class="grid four">'+Object.keys(curr).map(key=>{const change=prior[key]?(curr[key]-prior[key])/prior[key]*100:null;const label=change===null?(curr[key]?"New":"—"):(change>0?"+":"")+change.toFixed(1)+"%";return '<div><div class="label">'+key.charAt(0).toUpperCase()+key.slice(1)+'</div><div class="value">'+label+'</div><div class="muted">Selected dates: '+fmtNum(curr[key])+'</div><div class="muted">Previous equal-length period: '+fmtNum(prior[key])+'</div></div>';}).join('')+'</div>';})()+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="keywords"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Google Ads Keywords</h3><span class="badge">Search keyword data</span></div>'+(googleAdsReportState.keywordError?'<div class="error-message">'+esc(googleAdsReportState.keywordError)+'</div>':'')+(()=>{const ks=googleAdsReportState.keywordsData?.keywords||[];return ks.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Keyword</th><th>Match type</th><th>Campaign</th><th>Ad group</th><th>Status</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Cost</th><th>Conversions</th></tr></thead><tbody>'+ks.slice().sort((a,b)=>b.impressions-a.impressions).slice(0,100).map(k=>'<tr><td>'+esc(k.keyword)+'</td><td>'+esc(k.matchType)+'</td><td>'+esc(k.campaignName)+'</td><td>'+esc(k.adGroupName)+'</td><td>'+esc(k.status)+'</td><td>'+fmtNum(k.impressions)+'</td><td>'+fmtNum(k.clicks)+'</td><td>'+fmtPct(k.ctr)+'</td><td>'+fmtMoney(k.spend)+'</td><td>'+fmtNum(k.conversions)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No keyword rows returned. Keyword rows are only available for supported Search campaigns.</p>';})()+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="keywords"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Search terms</h3><span class="badge">Google Ads API</span></div>'+(googleAdsReportState.searchError?'<div class="error-message">'+esc(googleAdsReportState.searchError)+'</div>':'')+(()=>{const ts=googleAdsReportState.searchData?.searchTerms||[];return ts.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Search term</th><th>Campaign</th><th>Ad group</th><th>Date</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Cost</th><th>Conversions</th></tr></thead><tbody>'+ts.slice(0,100).map(t=>'<tr><td>'+esc(t.searchTerm)+'</td><td>'+esc(t.campaignName)+'</td><td>'+esc(t.adGroupName)+'</td><td>'+esc(t.date)+'</td><td>'+fmtNum(t.impressions)+'</td><td>'+fmtNum(t.clicks)+'</td><td>'+fmtPct(t.ctr)+'</td><td>'+fmtMoney(t.spend)+'</td><td>'+fmtNum(t.conversions)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No search terms returned for this period.</p>';})()+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="keywords"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Negative keywords</h3><button class="btn btn-light" onclick="downloadGoogleAdsCsv(\'negativeKeywords\')">Export CSV</button></div>'+(googleAdsReportState.negativeError?'<div class="error-message">'+esc(googleAdsReportState.negativeError)+'</div>':'')+(()=>{const ns=googleAdsReportState.negativeData?.negativeKeywords||[];return ns.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Keyword</th><th>Match type</th><th>Campaign</th><th>Status</th><th>Account</th></tr></thead><tbody>'+ns.slice(0,1000).map(n=>'<tr><td>'+esc(n.keyword)+'</td><td>'+esc(n.matchType)+'</td><td>'+esc(n.campaignName)+'</td><td>'+esc(n.status)+'</td><td>'+esc(n.customerName)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No negative keywords returned.</p>';})()+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="diagnostics"><div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Account diagnostics</h3><span class="badge">Connection and access</span></div>'+(googleAdsReportState.diagnosticsError?'<div class="error-message">'+esc(googleAdsReportState.diagnosticsError)+'</div>':'')+(()=>{const d=googleAdsReportState.diagnosticsData||{};const checks=(d.checks||[]),accounts=(d.accounts||[]);return (checks.length?'<div class="grid three">'+checks.map(c=>'<div class="card"><div class="label">'+esc(c.name)+'</div><b>'+esc(c.status)+'</b></div>').join('')+'</div>':'<p class="muted">No diagnostic checks were returned. Use Refresh report to retry, or verify the Google Ads connection in Integrations.</p>')+(accounts.length?accounts.map(a=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(a.name||a.customerId)+'</b> — '+esc(a.status)+(a.currency?' · '+esc(a.currency):'')+(a.timeZone?' · '+esc(a.timeZone):'')+(a.error?'<p class="muted">'+esc(a.error)+'</p>':'')+'</div>').join(''):'<p class="muted">No linked Google Ads accounts were returned for diagnostics.</p>');})()+'</div>'
+    +'</div>'
+    +'<div data-google-subtab="calls"><div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3>Google Ads Call Reporting</h3><div class="muted">Phone calls, phone impressions and call-through rate for the selected date range.</div></div><button class="btn btn-light" onclick="loadGoogleAdsCampaigns()" '+(googleAdsReportState.loading?'disabled':'')+'>Refresh calls</button></div>'
+    +(googleAdsReportState.callsError?'<div class="error-message">'+esc(googleAdsReportState.callsError)+'</div>':'')
+    +(()=>{const rows=googleAdsReportState.callsData?.calls||[];const total=key=>rows.reduce((n,r)=>n+Number(r[key]||0),0);const calls=total("calls"),impressions=total("phoneImpressions"),spend=total("spend"),conversions=total("conversions"),phoneCallConversions=total("phoneCallConversions");const kpi=(label,value)=>'<div class="card kpi"><div class="label">'+label+'</div><div class="value">'+value+'</div></div>';const warnings=googleAdsReportState.callsData?.warnings||[];return '<div class="grid four">'+kpi("Call asset clicks",fmtNum(calls))+kpi("Call asset conversions",fmtNum(phoneCallConversions))+kpi("Call asset impressions",fmtNum(impressions))+kpi("Interaction rate",fmtPct(impressions?calls/impressions*100:0))+kpi("Call asset spend",fmtMoney(spend))+'</div>'+(warnings.length?'<p class="muted">'+esc(warnings.join(' · '))+'</p>':'')+(rows.length?'<div style="overflow-x:auto;margin-top:14px"><table class="table"><thead><tr><th>Date</th><th>Google Ads account</th><th>Call asset clicks</th><th>Call asset conversions</th><th>Call asset impressions</th><th>Interaction rate</th><th>Call asset spend</th><th>Conversions</th></tr></thead><tbody>'+rows.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,300).map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.customerName||r.customerId)+'</td><td>'+fmtNum(r.calls)+'</td><td>'+fmtNum(r.phoneCallConversions)+'</td><td>'+fmtNum(r.phoneImpressions)+'</td><td>'+fmtPct(r.phoneThroughRate)+'</td><td>'+fmtMoney(r.spend)+'</td><td>'+fmtNum(r.conversions)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted" style="margin-top:14px">No Call asset performance rows were returned for this date range. Check that the selected Google Ads account has Call assets with activity in this date range.</p>');})()+'</div></div>'
+    +'</div>';
+}
+
+
+
+/* =========================================================
+   LEADS
+   ========================================================= */
+
+async function loadLeadsPage(){
+ const box=document.getElementById("leads-live-table");if(!box)return;box.innerHTML='<div class="muted">Loading leads…</div>';
+ try{const admin=state.user?.role==="admin";const d=await apiRequest(admin?"/api/admin/leads":"/api/leads");const search=(document.getElementById("lead-search")?.value||"").toLowerCase();const rows=(d.leads||[]).filter(x=>(state.leadStatus==="All Leads"||(x.status||"new").toLowerCase()===state.leadStatus.toLowerCase())&&[x.name,x.email,x.phone,x.source,x.campaign,x.clients?.display_name].some(v=>String(v||"").toLowerCase().includes(search)));
+ box.innerHTML=rows.length?'<div style="overflow-x:auto"><table class="table"><thead><tr><th>Lead</th>'+(admin?'<th>Client</th>':'')+'<th>Date</th><th>Source</th><th>Campaign</th><th>Status</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><b>'+esc(x.name||"—")+'</b><div class="muted">'+esc(x.email||x.phone||"")+'</div></td>'+(admin?'<td>'+esc(x.clients?.display_name||"—")+'</td>':'')+'<td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("en-IN"):"—")+'</td><td>'+esc(x.source||"—")+'</td><td>'+esc(x.campaign||"—")+'</td><td>'+esc(x.status||"new")+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching leads found.</div>';
+ }catch(e){box.innerHTML='<div class="error-message">'+esc(e.message)+'</div>';}
+}
+function leads(){setTimeout(loadLeadsPage,0);return title("Leads",state.user?.role==="admin"?"Individual lead records from connected lead sources. Campaign-reported totals are not individual contacts.":"Your individual business leads.")+'<div class="card"><input id="lead-search" placeholder="Search leads'+(state.user?.role==="admin"?' or client':'')+'" oninput="loadLeadsPage()" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px"><div class="tabs">'+["All Leads","New","Contacted","Converted"].map(s=>'<button class="'+(state.leadStatus===s?'active':'')+'" onclick="state.leadStatus=\''+s+'\';loadLeadsPage();render()">'+s+'</button>').join('')+'</div><div id="leads-live-table"></div></div>';}
+
+async function updateSocialPostStatus(id,status){
+ try{
+  await apiRequest('/api/social-posts/'+encodeURIComponent(id)+'/status',{method:'PATCH',body:JSON.stringify({status})});
+  await loadSocialCalendar();
+ }catch(e){alert('Could not update post status: '+e.message);await loadSocialCalendar();}
+}
+async function syncSocialCalendarFromMeta(){
+ const admin=state.user?.role==="admin";
+ const clientId=admin?document.getElementById("social-client-filter")?.value:"";
+ if(admin&&!clientId){alert("Select a client before syncing.");return;}
+ const box=document.getElementById("social-calendar-live");
+ const button=document.getElementById("social-meta-sync-button");
+ if(button){button.disabled=true;button.textContent="Syncing Meta posts…";}
+ if(box)box.insertAdjacentHTML("afterbegin",'<div id="social-meta-sync-note" class="muted" style="padding:8px 0">Fetching posts for the selected client and its assigned Pages…</div>');
+ try{
+  const payload=admin?{clientId}:{};
+  const d=await apiRequest("/api/meta/social/sync",{method:"POST",body:JSON.stringify(payload)});
+  await loadSocialCalendar();
+  const calendar=document.getElementById("social-calendar-live");
+  if(calendar){
+   const note=document.createElement("div");note.className="muted";note.style.padding="8px 0";
+   note.textContent="Meta sync complete: "+(d.postsSynced||0)+" posts imported or updated across "+(d.pagesSynced||0)+" assigned Pages.";
+   calendar.prepend(note);
+  }
+ }catch(e){
+  const note=document.getElementById("social-meta-sync-note");
+  if(note)note.textContent="Meta sync could not complete: "+e.message;else alert(e.message);
+ }finally{const current=document.getElementById("social-meta-sync-button");if(current){current.disabled=false;current.textContent="↻ Sync Instagram & Facebook";}}
+}
+let socialCalendarMonthOffset=0;
+function shiftSocialCalendarMonth(delta){socialCalendarMonthOffset+=delta;loadSocialCalendar();}
+function socialCalendarDateKey(value){
+ if(!value)return "";
+ const d=new Date(value);if(Number.isNaN(d.getTime()))return "";
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function socialCalendarPlatformIcon(platform){
+ const p=String(platform||"").toLowerCase();
+ return p.includes("instagram")?"📸":p.includes("facebook")?"🔵":p.includes("linkedin")?"💼":p.includes("youtube")?"▶️":"🗓️";
+}
+async function loadSocialCalendar(){
+ const box=document.getElementById("social-calendar-live");if(!box)return;
+ box.innerHTML='<div class="muted">Loading social posts…</div>';
+ try{
+  const admin=state.user?.role==="admin";
+  const clientFilter=admin?document.getElementById("social-client-filter")?.value||"":"";
+  const d=await apiRequest(admin?"/api/admin/social-posts"+(clientFilter?"?clientId="+encodeURIComponent(clientFilter):""):"/api/social-posts");
+  const filter=document.getElementById("social-status-filter")?.value||"all";
+  const rows=(d.posts||[]).filter(p=>filter==="all"||p.status===filter);
+  const now=new Date();
+  const month=new Date(now.getFullYear(),now.getMonth()+socialCalendarMonthOffset,1);
+  const year=month.getFullYear(), monthIndex=month.getMonth();
+  const monthLabel=month.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const firstDay=new Date(year,monthIndex,1);
+  const gridStart=new Date(year,monthIndex,1-firstDay.getDay());
+  const gridEnd=new Date(year,monthIndex+1,1);
+  const dayCount=Math.ceil((gridEnd-gridStart)/(24*60*60*1000)/7)*7;
+  const grouped={};
+  rows.forEach(p=>{
+   const dateValue=p.scheduled_at||p.published_at||p.created_at;
+   const key=socialCalendarDateKey(dateValue);
+   if(key){(grouped[key]||(grouped[key]=[])).push(p);}
+  });
+  Object.values(grouped).forEach(items=>items.sort((a,b)=>new Date(a.scheduled_at||a.published_at||a.created_at)-new Date(b.scheduled_at||b.published_at||b.created_at)));
+  const weekdays=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  let html='<div class="social-calendar-toolbar"><div class="social-calendar-nav"><button type="button" onclick="shiftSocialCalendarMonth(-1)" aria-label="Previous month">‹</button><button type="button" onclick="socialCalendarMonthOffset=0;loadSocialCalendar()">Today</button><button type="button" onclick="shiftSocialCalendarMonth(1)" aria-label="Next month">›</button><div class="social-calendar-month">'+esc(monthLabel)+'</div></div><div class="muted">'+rows.length+' posts</div></div><div style="overflow-x:auto"><div class="social-calendar-grid">';
+  html+=weekdays.map(day=>'<div class="social-calendar-weekday">'+day+'</div>').join("");
+  for(let i=0;i<dayCount;i++){
+   const date=new Date(gridStart);date.setDate(gridStart.getDate()+i);
+   const key=socialCalendarDateKey(date);
+   const isOutside=date.getMonth()!==monthIndex;
+   const isToday=key===socialCalendarDateKey(now);
+   const items=grouped[key]||[];
+   html+='<div class="social-calendar-day'+(isOutside?' outside':'')+(isToday?' today':'')+'"><div class="social-calendar-date"><span>'+date.getDate()+'</span>'+(items.length?'<span>'+items.length+'</span>':'')+'</div>';
+   items.forEach(p=>{
+    const status=String(p.status||"draft").toLowerCase();
+    const stamp=p.scheduled_at||p.published_at||p.created_at;
+    const time=stamp?new Date(stamp).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"";
+    const caption=String(p.caption||"Untitled post");
+    const client=admin&&p.clients?.display_name?'<div>'+esc(p.clients.display_name)+'</div>':"";
+    const card='<div class="social-post-card '+esc(status)+'"><div class="social-post-meta"><span>'+socialCalendarPlatformIcon(p.platform)+'</span><span>'+esc(time)+'</span><span style="margin-left:auto;font-weight:500">'+esc(status.replace("_"," "))+'</span></div>'+client+'<div class="social-post-caption">'+esc(caption)+'</div>'+(p.post_url?'<div style="margin-top:5px"><a href="'+esc(p.post_url)+'" target="_blank" rel="noopener">View post ↗</a></div>':"")+'</div>';
+    html+=card;
+   });
+   html+='</div>';
+  }
+  html+='</div></div><div class="social-calendar-legend"><span><i class="social-calendar-dot"></i> Published</span><span><i class="social-calendar-dot" style="background:#f1f5ff;border-color:#d9e2ff"></i> Scheduled</span><span><i class="social-calendar-dot" style="background:#fff1f1;border-color:#ffd6d6"></i> Failed / rejected</span><span>📸 Instagram</span><span>🔵 Facebook</span></div>';
+  box.innerHTML=html;
+ }catch(e){box.innerHTML='<div class="error-message">'+esc(e.message)+'</div>';}
+}
+function social(){setTimeout(async()=>{if(state.user?.role==="admin"){try{const d=await apiRequest("/api/admin/overview");const sel=document.getElementById("social-client-filter");if(sel){const current=sel.value;sel.innerHTML='<option value="">Select client…</option>'+(d.clients||[]).map(c=>'<option value="'+esc(c.id)+'">'+esc(c.display_name)+'</option>').join("");if(current&&(d.clients||[]).some(c=>c.id===current))sel.value=current;else if((d.clients||[]).length)sel.value=(d.clients||[])[0].id;}}catch(e){console.error("Unable to load client list",e);}}loadSocialCalendar();},0);const admin=state.user?.role==="admin";return title("Social Media",admin?"Choose a client to view and sync only its assigned Pages.":"Your past, scheduled and upcoming social posts.",'<button class="btn btn-primary" onclick="uploadContent()">+ Add Post</button>')+'<div class="card"><div class="section-head"><h3>Social Media Calendar</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+(admin?'<select id="social-client-filter" onchange="loadSocialCalendar()" style="padding:9px;border:1px solid var(--line);border-radius:8px;min-width:180px"><option value="">Loading clients…</option></select>':'')+'<button id="social-meta-sync-button" class="btn btn-light" onclick="syncSocialCalendarFromMeta()">↻ Sync Instagram & Facebook</button><select id="social-status-filter" onchange="loadSocialCalendar()" style="padding:9px;border:1px solid var(--line);border-radius:8px"><option value="all">All statuses</option><option value="draft">Draft</option><option value="pending_approval">Pending approval</option><option value="approved">Approved</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="failed">Failed</option><option value="rejected">Rejected</option></select></div></div><div class="muted" style="margin:0 0 12px">Only posts for the selected client are shown. Meta sync imports posts from Pages assigned to that client.</div><div id="social-calendar-live"></div></div>';}
+
+async function loadApprovalItems(){
+ const box=document.getElementById("approval-list");if(!box)return;
+ box.innerHTML='<div class="muted">Loading content…</div>';
+ try{
+  const admin=state.user?.role==="admin";
+  const d=await apiRequest(admin?"/api/admin/social-posts":"/api/social-posts");
+  const filter=document.getElementById("approval-status-filter")?.value||"pending_approval";
+  const rows=(d.posts||[]).filter(p=>filter==="all"?true:filter==="pending"?["draft","pending_approval"].includes(p.status):p.status===filter);
+  box.innerHTML=rows.length?'<div class="list">'+rows.map(p=>'<div class="approval list-item"><div class="thumb">AQ</div><div style="min-width:0;flex:1"><b>'+esc(p.caption||"Untitled post")+'</b><div class="muted" style="margin-top:5px">'+esc(p.platform||"—")+' · '+esc(p.status||"draft")+' · '+esc(p.scheduled_at?new Date(p.scheduled_at).toLocaleString("en-IN"):"No schedule")+'</div>'+(p.post_url?'<a href="'+esc(p.post_url)+'" target="_blank" rel="noopener">View post</a>':'')+'</div><div class="actions">'+(p.status==="pending_approval"?'<button class="btn" style="border:1px solid #9bd4b0;color:var(--green);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'approved\')">Approve</button><button class="btn" style="border:1px solid #efaaaa;color:var(--red);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'rejected\')">Reject</button>':'<span class="muted">No review action</span>')+'</div></div>').join("")+'</div>':'<div class="empty">No content found for this status. Add a post using Upload Content.</div>';
+ }catch(e){box.innerHTML='<div class="error-message">'+esc(e.message)+'</div>';}
+}
+async function updateApproval(id,status){
+ try{await apiRequest('/api/social-posts/'+encodeURIComponent(id)+'/status',{method:'PATCH',body:JSON.stringify({status})});await loadApprovalItems();alert('Content status saved as '+status+'.');}
+ catch(e){alert(e.message);}
+}
+async function uploadContent(){
+ let clients=[];
+ if(state.user?.role==="admin"){
+  try{const d=await apiRequest('/api/admin/overview');clients=d.clients||[];}catch(e){alert(e.message);return;}
+  if(!clients.length){alert('Create a client first.');return;}
+ }
+ const overlay=document.createElement('div');
+ overlay.id='aq-post-composer-overlay';
+ overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto';
+ const isAdmin=state.user?.role==="admin";
+ overlay.innerHTML='<div style="width:min(100%,980px);max-height:94vh;overflow:auto;background:var(--card,#fff);color:var(--text,#172033);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.28);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)">'+
+ '<section style="padding:24px;min-width:0"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h2 style="margin:0 0 5px">Create post</h2><p class="muted" style="margin:0">Prepare content and choose when it should appear.</p></div><button type="button" id="aq-post-close" class="btn btn-light">✕</button></div>'+
+ (isAdmin?'<div class="field" style="margin-top:20px"><label for="aq-post-client">Client</label><select id="aq-post-client" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:8px">'+clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.display_name)+'</option>').join('')+'</select></div>':'')+
+ '<div class="field" style="margin-top:18px"><label>Post to</label><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px"><label><input type="checkbox" id="aq-post-facebook" checked> Facebook</label><label><input type="checkbox" id="aq-post-instagram" checked> Instagram</label></div><p class="muted" style="font-size:12px;margin-top:6px">A separate calendar entry will be created for each selected platform.</p></div>'+
+ '<div class="field"><label for="aq-post-caption">Text / caption</label><textarea id="aq-post-caption" rows="5" placeholder="Write your post caption…" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:8px;resize:vertical"></textarea></div>'+
+ '<div class="field"><label for="aq-post-file">Upload photo / video (optional)</label><input id="aq-post-file" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"><small class="muted">Images and videos up to 8 MB. Or paste a hosted media URL below.</small></div><div class="field"><label for="aq-post-media">Media URL (optional)</label><input id="aq-post-media" type="url" placeholder="https://… image or video URL" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:8px"></div>'+
+ '<div class="field"><label for="aq-post-url">Published post URL (optional)</label><input id="aq-post-url" type="url" placeholder="https://…" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:8px"></div>'+
+ '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px"><button type="button" id="aq-post-cancel" class="btn btn-light">Cancel</button><button type="button" id="aq-post-save" class="btn btn-primary">Submit for approval</button></div></section>'+
+ '<aside style="padding:24px;background:var(--soft,#f4f6fa);border-left:1px solid var(--line);min-width:0"><h3 style="margin-top:0">Schedule</h3><p class="muted">Choose a date and time like Meta Business Suite. Leave scheduling off to save this as pending approval.</p>'+
+ '<label style="display:flex;align-items:center;gap:8px;margin:16px 0"><input type="checkbox" id="aq-post-schedule"> Set date and time</label>'+
+ '<div id="aq-post-schedule-fields" style="display:none"><div class="field"><label for="aq-post-date">Date</label><input id="aq-post-date" type="date" min="'+new Date().toISOString().slice(0,10)+'" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:8px"></div><div class="field"><label for="aq-post-time">Time</label><input id="aq-post-time" type="time" value="10:00" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:8px"></div></div>'+
+ '<div style="margin-top:24px;padding:16px;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px"><div class="muted" style="font-size:12px;margin-bottom:8px">POST PREVIEW</div><strong id="aq-post-preview-title">Your post</strong><p id="aq-post-preview" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0">Your caption preview will appear here.</p><img id="aq-post-preview-image" alt="Post media preview" style="display:none;max-width:100%;max-height:190px;object-fit:contain;margin-top:12px;border-radius:8px"></div></aside></div>';
+ document.body.appendChild(overlay);
+ const close=()=>overlay.remove();
+ overlay.querySelector('#aq-post-close').onclick=close;overlay.querySelector('#aq-post-cancel').onclick=close;
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ const captionEl=overlay.querySelector('#aq-post-caption'),mediaEl=overlay.querySelector('#aq-post-media'),fileEl=overlay.querySelector('#aq-post-file');
+ captionEl.addEventListener('input',()=>overlay.querySelector('#aq-post-preview').textContent=captionEl.value||'Your caption preview will appear here.');
+ mediaEl.addEventListener('input',()=>{const img=overlay.querySelector('#aq-post-preview-image');if(mediaEl.value){img.src=mediaEl.value;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}});
+ fileEl.addEventListener('change',()=>{const file=fileEl.files&&fileEl.files[0],img=overlay.querySelector('#aq-post-preview-image');if(file){mediaEl.value='';img.src=URL.createObjectURL(file);img.style.display='block';}else if(!mediaEl.value){img.removeAttribute('src');img.style.display='none';}});
+ overlay.querySelector('#aq-post-schedule').addEventListener('change',e=>overlay.querySelector('#aq-post-schedule-fields').style.display=e.target.checked?'block':'none');
+ overlay.querySelector('#aq-post-save').onclick=async()=>{
+  const caption=captionEl.value.trim(),postUrl=overlay.querySelector('#aq-post-url').value.trim();let mediaUrl=mediaEl.value.trim();
+  const platforms=['facebook','instagram'].filter(p=>overlay.querySelector('#aq-post-'+p).checked);
+  if(!caption){alert('Please enter a caption.');return;}
+  if(!platforms.length){alert('Select Facebook, Instagram, or both.');return;}
+  const schedule=overlay.querySelector('#aq-post-schedule').checked;
+  let scheduledAt=null;
+  if(schedule){const date=overlay.querySelector('#aq-post-date').value,time=overlay.querySelector('#aq-post-time').value;if(!date||!time){alert('Choose both a schedule date and time.');return;}scheduledAt=new Date(date+'T'+time).toISOString();if(new Date(scheduledAt)<=new Date()){alert('Choose a future date and time.');return;}}
+  const clientId=isAdmin?overlay.querySelector('#aq-post-client').value:undefined;
+  const button=overlay.querySelector('#aq-post-save');button.disabled=true;button.textContent='Saving…';
+  try{
+   if(fileEl.files&&fileEl.files[0]){
+    const file=fileEl.files[0];if(file.size>8*1024*1024)throw new Error('Media file must be 8 MB or smaller.');
+    const allowedType=/^(image\/(jpeg|png|webp|gif)|video\/(mp4|quicktime|webm))$/.test(file.type);if(!allowedType)throw new Error('Choose a JPG, PNG, WEBP, GIF, MP4, MOV or WEBM file.');
+    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]||'');reader.onerror=()=>reject(new Error('Could not read media file.'));reader.readAsDataURL(file);});
+    const uploaded=await apiRequest('/api/social-posts/upload-media',{method:'POST',body:JSON.stringify({clientId,fileName:file.name,mimeType:file.type,base64})});mediaUrl=uploaded.url;
+   }
+   for(const platform of platforms)await apiRequest('/api/social-posts',{method:'POST',body:JSON.stringify({clientId,caption,platform,scheduledAt,mediaUrl:mediaUrl||null,postUrl:postUrl||null,status:'pending_approval'})});
+   close();alert('Post saved for '+platforms.map(x=>x==='facebook'?'Facebook':'Instagram').join(' and ')+'. '+(schedule?'Scheduled date saved; approval is still required.':'Submitted for approval.'));await loadSocialCalendar();await loadApprovalItems();
+  }catch(e){button.disabled=false;button.textContent='Submit for approval';alert(e.message);}
+ };
+ captionEl.focus();
+}
+function approval(){
+ setTimeout(loadApprovalItems,0);
+ return title("Content Approval","Review and track client content approvals.",'<button class="btn btn-primary" onclick="uploadContent()">+ Upload Content</button>')
+ + '<div class="card"><div class="section-head"><h3>Content queue</h3><select id="approval-status-filter" onchange="loadApprovalItems()" style="padding:9px;border:1px solid var(--line);border-radius:8px"><option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="all">All content</option></select></div><div id="approval-list"></div></div>';
+}
+
+/* =========================================================
+   SEO
+   ========================================================= */
+
+async function loadSeoStatus(){
+ try{const d=await apiRequest("/api/seo/status");state.seoStatus=d;state.seoEnabled=Boolean(d.enabled);if(!state.seoEnabled&&state.page==="Search Console")state.page="Dashboard";}
+ catch(e){state.seoStatus={error:e.message};state.seoEnabled=false;}
+}
+function seoTrendChart(history){
+ const points=(history||[]).slice().reverse().filter(x=>x.payload);
+ if(points.length<2)return '<p class="muted">Trend chart will appear after at least two successful syncs.</p>';
+ const max=Math.max(1,...points.map(x=>Number(x.payload.clicks||0)),...points.map(x=>Number(x.payload.impressions||0)));
+ const bars=points.map(x=>{const p=x.payload||{},h=Math.max(4,Math.round((Number(p.clicks||0)/max)*100)),im=Math.max(4,Math.round((Number(p.impressions||0)/max)*100));return '<div style="flex:1;min-width:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:150px" title="'+esc(x.metric_date||"")+' | clicks '+fmtNum(p.clicks)+' | impressions '+fmtNum(p.impressions)+'"><div style="height:'+im+'%;background:var(--primary);opacity:.35;border-radius:4px 4px 0 0"></div><div style="height:'+h+'%;background:var(--primary);border-radius:4px 4px 0 0"></div><div class="muted" style="font-size:10px;text-align:center;overflow:hidden">'+esc((x.metric_date||"").slice(5))+'</div></div>';}).join('');
+ return '<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px"><i style="display:inline-block;width:9px;height:9px;background:var(--primary);border-radius:2px"></i>Clicks</span><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px"><i style="display:inline-block;width:9px;height:9px;background:var(--primary);opacity:.35;border-radius:2px"></i>Impressions</span></div><div style="display:flex;align-items:flex-end;gap:8px;min-height:160px;padding-top:8px">'+bars+'</div><p class="muted" style="font-size:12px">Bars compare clicks and impressions across successful sync snapshots. Both use the same scale for visual context.</p>';
+}
+function exportSeoCsv(){
+ const d=state.seoData||{},snap=(d.snapshots||[]).find(x=>x.provider==="search_console");
+ if(!snap){alert("No Search Console data is available to export yet.");return;}
+ const p=snap.payload||{},rows=[["Section","Query or Page","Clicks","Impressions","CTR","Average position"]];
+ (p.queries||[]).forEach(x=>rows.push(["Query",x.query||"",x.clicks||0,x.impressions||0,Number(x.ctr||0),Number(x.position||0)]));
+ (p.pages||[]).forEach(x=>rows.push(["Landing page",x.page||"",x.clicks||0,x.impressions||0,Number(x.ctr||0),Number(x.position||0)]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="seo-search-console-"+(p.endDate||snap.metric_date||"report")+".csv";
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+async function loadSeoData(){
+ state.seoLoading=true;render();
+ try{state.seoData=await apiRequest("/api/seo/data");}
+ catch(e){state.seoData={error:e.message,snapshots:[]};}
+ state.seoLoading=false;render();
+}
+function chooseSeoDateRange(){alert("The integration syncs the latest available 28-day Search Console query window.");}
+function seo(){
+ setTimeout(()=>{if(!state.seoData&&!state.seoLoading)loadSeoData();},0);
+ if(!state.seoEnabled)return title("Search Console Overview","Search Console is not enabled for this account.")+'<div class="card">Search Console reporting is available only to clients who have this integration enabled. Contact AgencyOS to enable it.</div>';
+ const d=state.seoData||{},snaps=d.snapshots||[],gsc=snaps.find(x=>x.provider==="search_console"),history=snaps.filter(x=>x.provider==="search_console").slice(0,10),p=gsc?.payload||{},queries=p.queries||[],pages=p.pages||[];
+ const syncedAt=gsc?.created_at?new Date(gsc.created_at).toLocaleString("en-IN"):"Not synced";
+ const prev=p.previous||null;
+ const delta=(now,before,percent=true)=>{if(!prev||before==null||now==null)return "No comparison yet";const diff=Number(now)-Number(before);if(percent){if(Number(before)===0)return diff===0?"No change":"New activity";return (diff>0?"+":"")+((diff/Number(before))*100).toFixed(1)+"% vs previous 28 days";}return (diff>0?"+":"")+diff.toFixed(2)+" vs previous 28 days";};
+ const metric=(label,value,sub="")=>'<div class="card kpi"><div class="label">'+esc(label)+'</div><div class="value" style="font-size:22px">'+esc(value)+'</div>'+(sub?'<div class="muted" style="font-size:12px;margin-top:6px">'+esc(sub)+'</div>':'')+'</div>';
+ const table=(headers,rows)=>'<div style="overflow-x:auto"><table class="table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ return title("Search Console Performance","Google Search Console performance for your website.",'<button class="btn btn-light" onclick="exportSeoCsv()">Export CSV</button> <button class="btn btn-light" onclick="loadSeoData()">Refresh data</button>')
+ + '<div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3 style="margin:0">Website overview</h3><div class="muted">'+esc(d.siteUrl||state.seoStatus?.siteUrl||"Website not configured")+'</div></div><span class="badge '+(gsc?'green':'')+'">'+(gsc?'Connected':'Awaiting data')+'</span></div><p class="muted" style="margin-bottom:0">'+(gsc?'Last successful snapshot: '+esc(syncedAt)+'. Report period: '+esc(p.startDate||"—")+' to '+esc(p.endDate||"—")+'. '+(prev?'Compared with '+esc(prev.startDate||"—")+' to '+esc(prev.endDate||"—")+'.':'Previous-period comparison is not available yet; run a new sync.'):'No Search Console snapshot is available yet. Ask your AgencyOS administrator to check the property and sync status.')+'</p>'+(state.seoLoading?'<p>Refreshing Search Console data…</p>':'')+(d.error?'<p class="error-message">'+esc(d.error)+'</p>':'')+'</div>'
+ + '<div class="grid three">'+metric("Organic clicks",gsc?fmtNum(p.clicks):"—",gsc?delta(p.clicks,prev?.clicks):"Clicks from Google Search") + metric("Impressions",gsc?fmtNum(p.impressions):"—",gsc?delta(p.impressions,prev?.impressions):"Appearances in search results") + metric("Average position",gsc&&p.averagePosition!=null?Number(p.averagePosition).toFixed(1):"—",gsc&&prev?delta(p.averagePosition,prev.averagePosition,false):"Lower is generally better") + metric("Click-through rate",gsc&&p.ctr!=null?(Number(p.ctr)*100).toFixed(2)+"%":"—",gsc&&prev?((Number(p.ctr)-Number(prev.ctr))*100).toFixed(2)+" percentage points vs previous 28 days":"Clicks divided by impressions") + metric("Queries returned",gsc?fmtNum(queries.length):"—","Top query rows returned by Search Console") + metric("Landing pages",gsc?fmtNum(pages.length):"—","Top page rows returned by Search Console")+'</div>'
+ + '<div class="grid two" style="margin-top:16px"><div class="card"><div class="section-head"><h3>Top search queries</h3><button class="btn btn-light" onclick="state.seoShowAllKeywords=!state.seoShowAllKeywords;render()">'+(state.seoShowAllKeywords?'Show less':'View all')+'</button></div>'+(queries.length?table(["Query","Clicks","Impressions","Position"],queries.slice(0,state.seoShowAllKeywords?100:10).map(q=>'<tr><td>'+esc(q.query)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+Number(q.position||0).toFixed(1)+'</td></tr>').join('')):'<p class="muted">No query rows available yet. Run a new sync to load them.</p>')+'</div><div class="card"><h3>Top landing pages</h3>'+(pages.length?table(["Page","Clicks","Impressions","CTR"],pages.slice(0,10).map(q=>'<tr><td style="max-width:240px;overflow-wrap:anywhere">'+esc(q.page)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+(Number(q.ctr||0)*100).toFixed(2)+'%</td></tr>').join('')):'<p class="muted">Landing-page data will appear after the next Search Console sync.</p>')+'</div></div>'
+ + '<div class="card" style="margin-top:16px"><h3>Search performance trend</h3>'+seoTrendChart(history)+'</div>'
+ + '<div class="card" style="margin-top:16px"><h3>Search Console snapshot history</h3><p class="muted">Each row represents a successful sync snapshot. Run regular syncs to build a useful history.</p>'+(history.length?table(["Snapshot date","Report period","Clicks","Impressions","Avg. position"],history.map(h=>{const x=h.payload||{};return '<tr><td>'+esc(h.metric_date||"—")+'</td><td>'+esc((x.startDate||"—")+" – "+(x.endDate||"—"))+'</td><td>'+fmtNum(x.clicks)+'</td><td>'+fmtNum(x.impressions)+'</td><td>'+(x.averagePosition==null?"—":Number(x.averagePosition).toFixed(1))+'</td></tr>'}).join('')):'<p class="muted">No historical snapshots yet.</p>')+'</div>'
+ + '<div class="card" style="margin-top:16px"><h3>About this report</h3><p class="muted">Data comes from Google Search Console. Search Console may omit some low-volume queries, and its newest dates can be delayed. Backlink metrics are not included in this report and will be handled separately.</p></div>';
+}
+
+function downloadReport(reportType){
+ const d=state.dashboard||{},m=d.metrics||{},campaigns=d.campaigns||[];
+ const isGoogle=/google/i.test(reportType),isSeo=/seo/i.test(reportType),isSocial=/social/i.test(reportType);
+ let details='';
+ if(isGoogle)details='<p>Google Ads is not connected to this portal yet. No Google Ads metrics are included.</p>';
+ else if(isSeo){
+ const seoData=state.seoData||{},snap=(seoData.snapshots||[]).find(x=>x.provider==="search_console"),p=snap?.payload||{};
+ if(!snap)details='<p>No Search Console data is available yet. Sync Search Console for this client before generating this report.</p>';
+ else details='<h2>Search Console performance</h2><p>Website: '+esc(seoData.siteUrl||"—")+'</p><p>Report period: '+esc(p.startDate||"—")+' to '+esc(p.endDate||"—")+'</p><p>Organic clicks: '+fmtNum(p.clicks)+'</p><p>Impressions: '+fmtNum(p.impressions)+'</p><p>CTR: '+(Number(p.ctr||0)*100).toFixed(2)+'%</p><p>Average position: '+(p.averagePosition==null?"—":Number(p.averagePosition).toFixed(1))+'</p><h3>Top queries</h3><table border="1" cellspacing="0" cellpadding="6"><thead><tr><th>Query</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr></thead><tbody>'+(p.queries||[]).slice(0,25).map(q=>'<tr><td>'+esc(q.query)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+Number(q.position||0).toFixed(1)+'</td></tr>').join('')+'</tbody></table><h3>Top landing pages</h3><table border="1" cellspacing="0" cellpadding="6"><thead><tr><th>Page</th><th>Clicks</th><th>Impressions</th><th>CTR</th></tr></thead><tbody>'+(p.pages||[]).slice(0,25).map(q=>'<tr><td>'+esc(q.page)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+(Number(q.ctr||0)*100).toFixed(2)+'%</td></tr>').join('')+'</tbody></table>';
+}
+ else if(isSocial)details='<p>Social post records are listed in the Social Media page. This report contains the currently loaded dashboard data and does not imply social analytics are fully synced.</p>';
+ else details='<h2>Campaign summary</h2><p>Total spend: '+esc(fmtMoney(m.totalSpend))+'</p><p>Impressions: '+esc(fmtNum(m.totalImpressions))+'</p><p>Clicks: '+esc(fmtNum(m.totalClicks))+'</p><p>Leads: '+esc(fmtNum(m.totalLeads))+'</p><h2>Campaigns</h2><table border="1" cellspacing="0" cellpadding="6"><thead><tr><th>Campaign</th><th>Status</th><th>Spend</th><th>Impressions</th><th>Clicks</th><th>Leads</th></tr></thead><tbody>'+campaigns.map(c=>'<tr><td>'+esc(c.campaign_name)+'</td><td>'+esc(c.status)+'</td><td>'+esc(fmtMoney(c.spend))+'</td><td>'+esc(fmtNum(c.impressions))+'</td><td>'+esc(fmtNum(c.clicks))+'</td><td>'+esc(fmtNum(c.leads))+'</td></tr>').join('')+'</tbody></table>';
+ const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(reportType)}</title><style>body{font:15px Arial,sans-serif;margin:36px;color:#222}h1{color:#5A3FA0}table{border-collapse:collapse;width:100%}th{background:#f3f0fa}</style></head><body><h1>AgencyOS — ${esc(reportType)}</h1><p>Generated ${new Date().toLocaleString("en-IN")}</p><p>Client: ${esc(state.client?.display_name || "AgencyOS")}</p>${details}<hr><small>Generated from data currently available in the AgencyOS Client Portal. Missing integrations are identified above.</small></body></html>`
+ const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='aq-setu-'+reportType.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function reports(){
+ const types=["Monthly Performance Report","Google Ads Report","Meta Ads Report","Search Console Report","Social Media Report"];
+ return title("Reports","Download a report from the data currently available.",'<button class="btn btn-primary" onclick="downloadReport(\'Monthly Performance Report\')">+ Generate Report</button>')
+ + '<div class="card"><div class="list">'+types.map(item=>'<div class="list-item"><div><b>'+esc(item)+'</b><div class="muted" style="margin-top:4px">HTML report · generated on demand</div></div><button class="btn btn-light" onclick="downloadReport(\''+item+'\')">View / Download</button></div>').join('')+'</div><p class="muted">Reports clearly label integrations or metrics that are not connected, rather than inventing results.</p></div>';
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+let notificationItems = [];
+let notificationLoadError = "";
+
+function notifications(){
+  const unread = notificationItems.filter(n => !n.is_read).length;
+  const action = '<button class="btn btn-light" onclick="markAllNotificationsRead()">'+(unread ? 'Mark all as read' : 'All read')+'</button>';
+  const content = notificationLoadError
+    ? '<div class="card"><p>'+esc(notificationLoadError)+'</p><button class="btn btn-light" onclick="loadNotifications()">Retry</button></div>'
+    : notificationItems.length
+      ? '<div class="card">'+notificationItems.map(n => '<div class="notification" style="opacity:'+(n.is_read?'.65':'1')+';display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)"><div class="dot" style="'+(n.is_read?'background:#cbd5e1':'')+'"></div><div style="flex:1"><b>'+esc(n.title||'Notification')+'</b><div class="muted" style="font-size:12px;margin-top:4px">'+esc(n.message||'')+'</div><div class="muted" style="font-size:11px;margin-top:6px">'+esc(formatNotificationDate(n.created_at))+'</div></div>'+(n.is_read?'<span class="muted">Read</span>':'<button class="btn btn-light" onclick="markNotificationRead(\''+esc(n.id)+'\')">Mark read</button>')+(n.target_url?'<button class="btn btn-light" onclick="openNotificationTarget(\''+esc(n.id)+'\',\''+esc(n.target_url)+'\')">Open</button>':'')+'</div>').join('')+'</div>'
+      : '<div class="card"><p>No notifications yet. New leads and social post status changes will appear here.</p></div>';
+  return title("Notifications","Real portal activity for your account. Notifications are scoped to your role and client.",action)
+    + '<div id="notifications-unread" class="muted" style="margin-bottom:12px">'+unread+' unread notifications</div><div id="notifications-live">'+content+'</div>';
+}
+function formatNotificationDate(value){
+  if(!value)return "Date unavailable";
+  const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString();
+}
+async function loadNotifications(){
+  const host=document.getElementById('notifications-live');
+  try{
+    const d=await apiRequest('/api/notifications');
+    notificationItems=d.notifications||[];notificationLoadError="";
+  }catch(e){notificationLoadError=e.message||'Unable to load notifications.';}
+  if(state.page==='Notifications')render();
+}
+async function markNotificationRead(id){
+  try{await apiRequest('/api/notifications/'+encodeURIComponent(id)+'/read',{method:'PATCH',body:JSON.stringify({})});await loadNotifications();}
+  catch(e){alert(e.message);}
+}
+async function markAllNotificationsRead(){
+  try{await apiRequest('/api/notifications/read-all',{method:'POST',body:JSON.stringify({})});await loadNotifications();}
+  catch(e){alert(e.message);}
+}
+async function openNotificationTarget(id,target){
+  try{await apiRequest('/api/notifications/'+encodeURIComponent(id)+'/read',{method:'PATCH',body:JSON.stringify({})});}
+  catch(e){alert(e.message);return;}
+  const allowed=['Leads','Social Media','Reports'];
+  if(allowed.includes(target))go(target);else go('Dashboard');
+}
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+async function openProfileSettings(){
+  const u=state.user||{};
+  const name=prompt('Account name:',u.name||''); if(name===null)return;
+  const email=prompt('Email address:',u.email||''); if(email===null)return;
+  try{
+    const d=await apiRequest('/api/auth/profile',{method:'PATCH',body:JSON.stringify({name:name.trim(),email:email.trim()})});
+    state.user={...(state.user||{}),...d.user};
+    localStorage.setItem('aqsetu_user',JSON.stringify(state.user));
+    render(); alert('Account settings updated.');
+  }catch(e){alert(e.message);}
+}
+
+function openNotificationSettings(){
+  const enabled=localStorage.getItem('aqsetu_notifications')==='true';
+  if(confirm(enabled?'Notifications are ON. Turn them OFF?':'Notifications are OFF. Turn them ON?')){
+    localStorage.setItem('aqsetu_notifications',String(!enabled));
+    alert('Notification setting updated.');
+  }
+}
+
+async function openChangePassword(){
+  const currentPassword=prompt('Current password:'); if(currentPassword===null)return;
+  const newPassword=prompt('New password (minimum 8 characters):'); if(newPassword===null)return;
+  const confirmPassword=prompt('Confirm new password:'); if(confirmPassword===null)return;
+  if(newPassword.length<8){alert('New password must be at least 8 characters.');return;}
+  if(newPassword!==confirmPassword){alert('New passwords do not match.');return;}
+  try{
+    await apiRequest('/api/auth/password',{method:'POST',body:JSON.stringify({currentPassword,newPassword})});
+    alert('Password changed successfully.');
+  }catch(e){alert(e.message);}
+}
+function profile(){
+
+  const user =
+    state.user || {};
+
+  const client =
+    state.client || {};
+
+  const isAdmin =
+    user.role === "admin" || user.role === "client_admin";
+
+  const roleLabel =
+    isAdmin ? "Agency Admin" : (user.role || "Client User");
+
+  const settingsAction =
+    isAdmin
+      ? "alert('Account settings will be connected here next.')"
+      : "alert('Your account settings are managed by AgencyOS.')";
+
+  const usersAction =
+    isAdmin
+      ? "go('Users')"
+      : "alert('User and permission changes are managed by AgencyOS.')";
+
+  const accountsAction =
+    isAdmin
+      ? "go('Integrations')"
+      : "alert('Connected accounts are managed by AgencyOS.')";
+
+  return title(
+    "Profile & Settings",
+    "Manage your AgencyOS client account."
+  )
+
+  + `
+
+    <div class="card hero">
+
+      <div class="person">
+
+        <div
+          class="avatar"
+          style="
+            width:64px;
+            height:64px
+          "
+        >
+          AQ
+        </div>
+
+        <div>
+
+          <h2 style="margin:0">
+            ${user.name || "AgencyOS Admin"}
+          </h2>
+
+          <div class="muted">
+            ${user.email || "admin@aqsetu.in"}
+            ·
+            ${roleLabel}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+
+      <div class="list">
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="openProfileSettings()"
+        >
+          <b>Account Settings</b>
+          <span>›</span>
+        </div>
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="go('Users')"
+        >
+          <b>Users & Permissions</b>
+          <span>›</span>
+        </div>
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="go('Integrations')"
+        >
+          <b>Connected Accounts</b>
+          <span>›</span>
+        </div>
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="openNotificationSettings()"
+        >
+          <b>Notification Settings</b>
+          <span>›</span>
+        </div>
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="openChangePassword()"
+        >
+          <b>Change Password</b>
+          <span>›</span>
+        </div>
+
+        <div
+          class="list-item"
+          style="cursor:pointer"
+          onclick="logout()"
+        >
+          <b style="color:var(--red)">
+            Sign Out
+          </b>
+          <span style="color:var(--red)">
+            ↪
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+}
+
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+
+function render(){
+
+  document.getElementById("root").innerHTML =
+    state.loggedIn
+      ? layout()
+      : login();
+
+}
+
+
+/* =========================================================
+   INITIAL SESSION CHECK
+   ========================================================= */
+
+async function initializeApp(){
+
+  const token =
+    sessionStorage.getItem("aqsetu_token");
+
+  const savedUser =
+    sessionStorage.getItem("aqsetu_user");
+
+  if(token){
+
+    state.loggedIn = true;
+
+    if(savedUser){
+
+      try{
+
+        state.user =
+          JSON.parse(savedUser);
+
+      }
+      catch{
+
+        state.user = null;
+
+      }
+
+    }
+
+    await loadClient();
+
+  }
+  else{
+
+    render();
+
+  }
+
+}
+
+
+/* START APPLICATION */
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
