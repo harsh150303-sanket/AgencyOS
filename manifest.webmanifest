@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "AgencyOS Client Portal",
-  "short_name": "AgencyOS",
-  "description": "AgencyOS Client Portal for marketing performance, campaigns, leads, and reports.",
+  "name": "AnalyticsSEO Client Portal",
+  "short_name": "AnalyticsSEO",
+  "description": "AnalyticsSEO Client Portal for marketing performance, campaigns, leads, and reports.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#F5F7FA",
-  "theme_color": "#2E8B57",
+  "background_color": "#F4F8FB",
+  "theme_color": "#00B8B4",
   "icons": [
     {
       "src": "/pwa-icon.svg",
