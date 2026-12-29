@@ -53,8 +53,8 @@ app.use(express.json({ limit: "12mb", verify: (req, res, buffer) => { req.rawBod
 // Serve frontend from AnalyticsSEO app folder
 // Only the two public frontend files are served. (Serving the whole app folder
 // exposed Backend/*.js source and package.json.)
-app.get("/logo.jpg", (req, res) =>
-  res.sendFile(path.join(__dirname, "..", "logo.jpg"))
+app.get("/analyticsseo-logo.svg", (req, res) =>
+  res.type("image/svg+xml").sendFile(path.join(__dirname, "..", "analyticsseo-logo.svg"))
 );
 
 // ======================================================
