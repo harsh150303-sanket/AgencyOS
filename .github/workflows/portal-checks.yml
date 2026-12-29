@@ -51,14 +51,14 @@ jobs:
                       self.attrs = {}
           parser = Scripts()
           parser.feed(Path("index.html").read_text(encoding="utf-8"))
-          out = Path("/tmp/aqsetu-inline-js")
+          out = Path("/tmp/analyticsseo-inline-js")
           out.mkdir(exist_ok=True)
           for i, script in enumerate(parser.items):
               if script.strip():
                   (out / f"script-{i}.js").write_text(script, encoding="utf-8")
           print(f"Extracted {len(list(out.glob('*.js')))} inline JavaScript blocks")
           PY
-          for file in /tmp/aqsetu-inline-js/*.js; do
+          for file in /tmp/analyticsseo-inline-js/*.js; do
             echo "Checking $file"
             node --check "$file"
           done
