@@ -39,7 +39,7 @@ module.exports = (supabase, authenticateToken) => {
 
       if (error) throw error;
       if (!user) {
-        return res.status(403).json({ success:false, message:"This Google account is not registered in AgencyOS. Ask your administrator to create your portal account using this email." });
+        return res.status(403).json({ success:false, message:"This Google account is not registered in AnalyticsSEO. Ask your administrator to create your portal account using this email." });
       }
       if (user.status !== "active") {
         return res.status(403).json({ success:false, message:"This account is inactive" });
