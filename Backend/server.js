@@ -33,7 +33,7 @@ const authenticateToken = createAuthenticateToken(supabase);
 // Restrict cross-origin API access. Same-origin portal requests do not need CORS;
 // add any approved custom frontend origins to CORS_ORIGINS (comma-separated) in Hostinger.
 const allowedOrigins = new Set([
-  "https://clientportal.aqsetu.in",
+  "https://analyticsseo.netlify.app",
   "https://darkgray-beaver-562547.hostingersite.com",
   "http://localhost:5000",
   "http://localhost:3000",
@@ -50,7 +50,7 @@ app.use(cors({
 // CSV rows are sent as JSON during admin imports (up to 1,000 rows / 5 MB file).
 app.use(express.json({ limit: "12mb", verify: (req, res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 
-// Serve frontend from aqsetu_app folder
+// Serve frontend from AnalyticsSEO app folder
 // Only the two public frontend files are served. (Serving the whole app folder
 // exposed Backend/*.js source and package.json.)
 app.get("/logo.jpg", (req, res) =>
@@ -111,7 +111,7 @@ app.use("/api/instagram-webhook", instagramWebhookRoutes(supabase));
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
-    message: "AgencyOS Backend is running",
+    message: "AnalyticsSEO Backend is running",
     version: "1.0.0"
   });
 });
@@ -209,7 +209,7 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
 
   console.log(
-    `AgencyOS Backend running on http://localhost:${PORT}`
+    `AnalyticsSEO Backend running on http://localhost:${PORT}`
   );
 
 });
