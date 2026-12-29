@@ -97,15 +97,15 @@ module.exports = (supabase, authenticateToken) => {
       if (!c.clientId || !c.clientSecret || !c.redirectUri) {
         return res.status(503).send("Google Ads OAuth is not fully configured. Set GOOGLE_ADS_CLIENT_ID, GOOGLE_ADS_CLIENT_SECRET, and GOOGLE_ADS_REDIRECT_URI in Hostinger.");
       }
-      if (req.query.error) return res.status(400).send("Google Ads authorization was cancelled or denied. Return to AgencyOS and try again.");
+      if (req.query.error) return res.status(400).send("Google Ads authorization was cancelled or denied. Return to AnalyticsSEO and try again.");
       if (!req.query.code || !req.query.state) return res.status(400).send("Missing Google Ads OAuth code or state.");
-      const state = jwt.verify(String(req.query.state), process.env.JWT_SECRET, { audience: "aqsetu-google-ads-oauth" });
+      const state = jwt.verify(String(req.query.state), process.env.JWT_SECRET, { audience: "analyticsseo-google-ads-oauth" });
       if (state.role !== "admin" || !state.nonce) return res.status(403).send("Administrator authorization required.");
       const { data: pending, error: pendingError } = await supabase.from("google_ads_oauth_states")
         .select("nonce,created_at").eq("nonce", state.nonce).maybeSingle();
       if (pendingError) throw pendingError;
       if (!pending || Date.now() - new Date(pending.created_at).getTime() > 10 * 60 * 1000) {
-        return res.status(400).send("This Google Ads authorization link has expired. Return to AgencyOS and reconnect.");
+        return res.status(400).send("This Google Ads authorization link has expired. Return to AnalyticsSEO and reconnect.");
       }
       await supabase.from("google_ads_oauth_states").delete().eq("nonce", state.nonce);
       const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
@@ -126,7 +126,7 @@ module.exports = (supabase, authenticateToken) => {
         return res.status(502).send("Google could not complete authorization. Check the OAuth client and redirect URI in Hostinger and Google Cloud.");
       }
       if (!tokens.refresh_token) {
-        return res.status(400).send("Google did not return a refresh token. Revoke AgencyOS's existing Google Ads authorization in your Google Account, then reconnect and grant access again.");
+        return res.status(400).send("Google did not return a refresh token. Revoke AnalyticsSEO's existing Google Ads authorization in your Google Account, then reconnect and grant access again.");
       }
       const row = {
         id: 1,
@@ -140,7 +140,7 @@ module.exports = (supabase, authenticateToken) => {
       };
       const { error } = await supabase.from("google_ads_connections").upsert(row, { onConflict: "id" });
       if (error) throw error;
-      res.status(200).send("<!doctype html><html><head><meta charset=\"utf-8\"><title>AgencyOS Google Ads</title></head><body style=\"font-family:Arial;text-align:center;padding:60px\"><h2>Google Ads connected</h2><p>Authorization was saved securely. Return to the AgencyOS Client Portal and refresh Integrations.</p><script>if(window.opener){window.opener.postMessage({type:'aqsetu-google-ads-connected'},location.origin)}</script></body></html>");
+      res.status(200).send("<!doctype html><html><head><meta charset=\"utf-8\"><title>AnalyticsSEO Google Ads</title></head><body style=\"font-family:Arial;text-align:center;padding:60px\"><h2>Google Ads connected</h2><p>Authorization was saved securely. Return to the AnalyticsSEO Client Portal and refresh Integrations.</p><script>if(window.opener){window.opener.postMessage({type:'aqsetu-google-ads-connected'},location.origin)}</script></body></html>");
     } catch (e) {
       console.error("Google Ads OAuth callback:", e.message);
       res.status(500).send("Unable to finish Google Ads authorization. Check the backend logs and database migration.");
@@ -179,7 +179,7 @@ module.exports = (supabase, authenticateToken) => {
       const nonce = crypto.randomBytes(24).toString("hex");
       const { error } = await supabase.from("google_ads_oauth_states").insert({ nonce, created_at: new Date().toISOString() });
       if (error) throw error;
-      const state = jwt.sign({ nonce, userId: req.user.userId, role: req.user.role, aud: "aqsetu-google-ads-oauth" }, process.env.JWT_SECRET, { expiresIn: "10m" });
+      const state = jwt.sign({ nonce, userId: req.user.userId, role: req.user.role, aud: "analyticsseo-google-ads-oauth" }, process.env.JWT_SECRET, { expiresIn: "10m" });
       const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       url.search = new URLSearchParams({
         client_id: c.clientId,
