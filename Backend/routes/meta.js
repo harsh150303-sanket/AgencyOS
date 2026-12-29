@@ -13,7 +13,7 @@ const page = (title, body, status = 200) => ({
   status,
   html: `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title></head>
 <body style="font-family:Arial;text-align:center;padding:60px"><h2>${esc(title)}</h2>${body}
-<p>You can close this window and return to AgencyOS.</p></body></html>`
+<p>You can close this window and return to AnalyticsSEO.</p></body></html>`
 });
 
 module.exports = (supabase, authenticateToken) => {
