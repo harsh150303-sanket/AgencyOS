@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#2E8B57" />
-<meta name="description" content="AgencyOS Client Portal for marketing performance, campaigns, leads, and reports." />
+<meta name="theme-color" content="#00B8B4" />
+<meta name="description" content="AnalyticsSEO Client Portal for marketing performance, campaigns, leads, and reports." />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/pwa-icon.svg" />
 <link rel="apple-touch-icon" href="/pwa-icon.svg" />
-<title>AgencyOS — Client Portal</title>
+<title>AnalyticsSEO — Client Portal</title>
 
 <style>
 :root{
-  --green:#2E8B57;
-  --purple:#5A3FA0;
+  --green:#00B8B4;
+  --purple:#082B4C;
   --light:#F5F7FA;
   --ink:#222222;
   --muted:#6b7280;
@@ -97,7 +97,7 @@ button,input,select{font:inherit}
 .nav button:hover{background:#f3f5f7}
 
 .nav button.active{
-  background:linear-gradient(90deg,#eef8f2,#f2effa);
+  background:linear-gradient(90deg,#e5fbfa,#edf4fa);
   color:var(--purple);
   font-weight:700
 }
@@ -307,7 +307,7 @@ button,input,select{font:inherit}
 }
 
 .purple{
-  background:#f0ecfb;
+  background:#e8f2f7;
   color:var(--purple)
 }
 
@@ -366,7 +366,7 @@ button,input,select{font:inherit}
   width:38px;
   height:38px;
   border-radius:50%;
-  background:#edf2ef;
+  background:#e8f7f7;
   display:grid;
   place-items:center;
   color:var(--green);
@@ -389,7 +389,7 @@ button,input,select{font:inherit}
   width:100px;
   height:70px;
   border-radius:8px;
-  background:linear-gradient(135deg,#dfece5,#e7def6);
+  background:linear-gradient(135deg,#d9f4f2,#dce8f2);
   display:grid;
   place-items:center;
   color:var(--purple);
@@ -416,8 +416,8 @@ button,input,select{font:inherit}
   display:grid;
   place-items:center;
   background:
-    radial-gradient(circle at 85% 15%,#eee8fb,transparent 35%),
-    #f7faf8
+    radial-gradient(circle at 85% 15%,#e2f8f7,transparent 35%),
+    #f4f8fb
 }
 
 .login{
@@ -659,7 +659,7 @@ button,input,select{font:inherit}
 .social-calendar-weekday{padding:10px 8px;background:#f8fafc;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);text-align:center}
 .social-calendar-day{min-height:132px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;min-width:0}
 .social-calendar-day.outside{background:#f8fafc;color:#9ca3af}
-.social-calendar-day.today{background:#f0f7ff}
+.social-calendar-day.today{background:#e8f8f8}
 .social-calendar-date{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
 .social-post-card{display:block;border:1px solid #dceee7;background:#eff8f4;border-radius:7px;padding:7px;margin:0 0 6px;min-width:0;color:var(--ink);text-decoration:none;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
 .social-post-card.scheduled{background:#f1f5ff;border-color:#d9e2ff}
@@ -672,7 +672,7 @@ button,input,select{font:inherit}
 @media(max-width:900px){.social-calendar-grid{grid-template-columns:repeat(7,minmax(145px,1fr))}.social-calendar-day{min-height:110px}}
 
 /* Small usability polish: clearer focus, restrained highlights, and safer small-screen tables */
-:focus-visible{outline:3px solid rgba(90,63,160,.35);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(8,43,76,.28);outline-offset:2px}
 .btn,.nav button,.tabs button,.social-calendar-nav button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
 .btn:hover{box-shadow:0 3px 10px rgba(30,35,45,.10)}
 .btn:active{transform:translateY(1px)}
@@ -682,7 +682,7 @@ button,input,select{font:inherit}
 .table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table{min-width:560px}
 input,select,textarea{max-width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(90,63,160,.09);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(8,43,76,.09);outline:none}
 @media(max-width:600px){
   .page-title{align-items:flex-start;gap:12px;flex-wrap:wrap}
   .page-title .btn,.page-title button{max-width:100%}
@@ -700,7 +700,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 
 @media(max-width:600px){.app-footer{align-items:flex-start;flex-direction:column}.app-footer nav{gap:14px}}
 
 .pwa-install-button{position:fixed;right:16px;bottom:16px;z-index:20;display:none;border:0;border-radius:999px;padding:12px 16px;background:var(--purple);color:#fff;font-weight:700;box-shadow:0 6px 22px rgba(30,20,70,.22);cursor:pointer}
-.pwa-install-button:focus-visible{outline:3px solid rgba(46,139,87,.4);outline-offset:3px}
+.pwa-install-button:focus-visible{outline:3px solid rgba(0,184,180,.4);outline-offset:3px}
 @media(max-width:600px){.pwa-install-button{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:11px 14px}}
 </style>
 </head>
@@ -708,19 +708,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 
 <body>
 
 <div id="root"></div>
-<button id="aqsetu-pwa-install" class="pwa-install-button" type="button" aria-label="Install AgencyOS Client Portal">＋ Install App</button>
+<button id="analyticsseo-pwa-install" class="pwa-install-button" type="button" aria-label="Install AnalyticsSEO Client Portal">＋ Install App</button>
 
 <script>
 
 /* =========================================================
-   AGENCYOS CLIENT PORTAL
+   ANALYTICSSEO CLIENT PORTAL
    Frontend connected to Node.js backend
    ========================================================= */
+
+// One-time storage migration preserves existing signed-in sessions after the rebrand.
+for (const [oldKey, newKey] of [["aqsetu_token", "analyticsseo_token"], ["aqsetu_user", "analyticsseo_user"], ["aqsetu_notifications", "analyticsseo_notifications"]]) {
+  for (const storage of [sessionStorage, localStorage]) {
+    const oldValue = storage.getItem(oldKey);
+    if (oldValue !== null && storage.getItem(newKey) === null) storage.setItem(newKey, oldValue);
+    if (oldValue !== null) storage.removeItem(oldKey);
+  }
+}
 
 // Served by the Express backend, so use the same origin. Fall back to
 // localhost only if the file is opened directly from disk.
 const API_URL = location.protocol.startsWith("http")
-  ? location.origin
+  ? (location.hostname.endsWith("netlify.app") ? "https://darkgray-beaver-562547.hostingersite.com" : location.origin)
   : "http://localhost:5000";
 
 const state = {
@@ -806,13 +815,13 @@ function login(){
       <div class="login">
 
         <div class="login-logo">
-          <img src="logo.jpg" alt="AgencyOS">
+          <img src="analyticsseo-logo.svg" alt="AnalyticsSEO">
         </div>
 
         <h1>Welcome Back!</h1>
 
         <p>
-          Sign in to your AgencyOS account
+          Sign in to your AnalyticsSEO account
         </p>
 
         <div id="login-error" class="error-message hidden"></div>
@@ -857,7 +866,7 @@ placeholder="Password"
           margin:16px 0;
           font-size:12px
         ">
-          AgencyOS test client · AGENCYOS-DEMO
+          AnalyticsSEO test client · ANALYTICSSEO-DEMO
         </div>
 
         <button
@@ -905,7 +914,7 @@ async function continueWithGoogle(){
     const config = await response.json();
     if(!response.ok || !config.success) throw new Error(config.message || "Unable to load Google sign-in.");
     if(!config.enabled || !config.clientId){
-      throw new Error("Google sign-in setup is incomplete. Ask the AgencyOS administrator to configure GOOGLE_CLIENT_ID.");
+      throw new Error("Google sign-in setup is incomplete. Ask the AnalyticsSEO administrator to configure GOOGLE_CLIENT_ID.");
     }
     if(!window.google?.accounts?.id){
       await new Promise((resolve,reject)=>{
@@ -960,8 +969,8 @@ async function handleGoogleCredential(response){
     });
     const data=await result.json();
     if(!result.ok || !data.success) throw new Error(data.message || "Google sign-in failed.");
-    sessionStorage.setItem("aqsetu_token",data.token);
-    sessionStorage.setItem("aqsetu_user",JSON.stringify(data.user));
+    sessionStorage.setItem("analyticsseo_token",data.token);
+    sessionStorage.setItem("analyticsseo_user",JSON.stringify(data.user));
     state.loggedIn=true;
     state.user=data.user;
     await loadClient();
@@ -1041,12 +1050,12 @@ async function doLogin(){
     // Keep credential login consistent with Google login and loadClient(),
     // which both use sessionStorage for the active session.
     sessionStorage.setItem(
-      "aqsetu_token",
+      "analyticsseo_token",
       data.token
     );
 
     sessionStorage.setItem(
-      "aqsetu_user",
+      "analyticsseo_user",
       JSON.stringify(data.user)
     );
 
@@ -1066,7 +1075,7 @@ async function doLogin(){
 
     errorBox.textContent =
       error.message ||
-      "Unable to connect to AgencyOS server.";
+      "Unable to connect to AnalyticsSEO server.";
 
     errorBox.classList.remove("hidden");
 
@@ -1091,7 +1100,7 @@ async function doLogin(){
 async function loadClient(){
 
   const token =
-    sessionStorage.getItem("aqsetu_token");
+    sessionStorage.getItem("analyticsseo_token");
 
   if(!token){
 
@@ -1144,7 +1153,7 @@ async function loadClient(){
       error
     );
 
-    sessionStorage.removeItem("aqsetu_token");
+    sessionStorage.removeItem("analyticsseo_token");
 
     state.loggedIn = false;
     state.user = null;
@@ -1327,7 +1336,7 @@ async function connectMeta(clientId){
   try{
     const connectUrl = "/api/meta/connect" + (clientId ? "?clientId=" + encodeURIComponent(clientId) : "");
     const data = await apiRequest(connectUrl);
-    const popup = window.open(data.authUrl, "aqsetu_meta", "width=620,height=760");
+    const popup = window.open(data.authUrl, "analyticsseo_meta", "width=620,height=760");
     if(!popup){
       window.location.href = data.authUrl;
       return;
@@ -1482,8 +1491,8 @@ async function reloadDashboard(){
 
 function logout(){
 
-  sessionStorage.removeItem("aqsetu_token");
-  sessionStorage.removeItem("aqsetu_user");
+  sessionStorage.removeItem("analyticsseo_token");
+  sessionStorage.removeItem("analyticsseo_user");
 
   state.loggedIn = false;
   state.user = null;
@@ -1509,7 +1518,7 @@ async function apiRequest(
 ){
 
   const token =
-    sessionStorage.getItem("aqsetu_token");
+    sessionStorage.getItem("analyticsseo_token");
 
   if(!token){
 
@@ -1563,7 +1572,7 @@ function layout(){
 
   const clientName =
     state.client?.display_name ||
-    "AgencyOS";
+    "AnalyticsSEO";
 
   const companyName =
     state.client?.company_name ||
@@ -1571,7 +1580,7 @@ function layout(){
 
   const userName =
     state.user?.name ||
-    "AgencyOS Admin";
+    "AnalyticsSEO Admin";
 
   return `
 
@@ -1581,11 +1590,11 @@ function layout(){
 
         <div class="brand">
 
-          <img src="logo.jpg" alt="AgencyOS">
+          <img src="analyticsseo-logo.svg" alt="AnalyticsSEO">
 
           <div>
 
-            <strong>AgencyOS</strong>
+            <strong>AnalyticsSEO</strong>
 
             <small>
               BRIDGING CREATIVITY & GROWTH
@@ -1626,7 +1635,7 @@ function layout(){
           <br>
 
           ID:
-          ${state.client?.client_code || "AGENCYOS-DEMO"}
+          ${state.client?.client_code || "ANALYTICSSEO-DEMO"}
 
         </div>
 
@@ -1638,7 +1647,7 @@ function layout(){
         <header class="topbar">
 
           <div class="crumb">
-            AgencyOS / ${state.page}
+            AnalyticsSEO / ${state.page}
           </div>
 
           <div class="user">
@@ -1667,7 +1676,7 @@ function layout(){
           ${pageContent()}
 
           <footer class="app-footer" aria-label="Legal and privacy links">
-            <span>© ${new Date().getFullYear()} AgencyOS</span>
+            <span>© ${new Date().getFullYear()} AnalyticsSEO</span>
             <nav aria-label="Legal links">
               <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
               <a href="/data-deletion.html" target="_blank" rel="noopener noreferrer">Data Deletion</a>
@@ -1798,7 +1807,7 @@ function adminOverview(){
   if(state.adminLoading && !o) return title("Agency Admin","Loading clients and users.") + '<div class="card empty">Loading agency data…</div>';
   if(state.adminError) return title("Agency Admin","Agency-wide management.") + '<div class="card"><div class="error-message">'+esc(state.adminError)+'</div></div>';
 
-  return title("Agency Admin","Manage all AgencyOS clients and users.")
+  return title("Agency Admin","Manage all AnalyticsSEO clients and users.")
     + '<div class="grid kpi-grid">'
     + '<div class="card kpi"><div class="label">Clients</div><div class="value">'+fmtNum(clients.length)+'</div></div>'
     + '<div class="card kpi"><div class="label">Client Users</div><div class="value">'+fmtNum(users.filter(u=>u.role!=="admin").length)+'</div></div>'
@@ -2020,7 +2029,7 @@ function googleAdsPanel(){
   const message = googleAdsState.message ? '<div class="error-message" style="'+(googleAdsState.message.type==="ok"?'color:var(--green);background:#eaf7ef;border-color:#cdebd8;':'')+'">'+esc(googleAdsState.message.text)+'</div>' : '';
   const statusText = googleAdsState.loading ? "Checking…" : s.connected ? "Connected" : "Not connected";
   return '<div class="card" style="margin-bottom:16px"><div class="section-head"><h3>Google Ads</h3><span class="badge '+(s.connected?'green':'orange')+'">'+esc(statusText)+'</span></div>'
-    + '<p class="muted">Connect your Google Ads Manager Account, sync accessible accounts, and assign each ad account to the correct AgencyOS client.</p>'+message
+    + '<p class="muted">Connect your Google Ads Manager Account, sync accessible accounts, and assign each ad account to the correct AnalyticsSEO client.</p>'+message
     + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="btn btn-primary" onclick="connectGoogleAds()" '+(googleAdsState.loading?'disabled':'')+'>'+(s.connected?'Reconnect Google Ads':'Connect Google Ads')+'</button>'
     + '<button class="btn btn-light" onclick="syncGoogleAdsAccounts()" '+(!s.connected||googleAdsState.syncing?'disabled':'')+'>'+(googleAdsState.syncing?'Syncing accounts…':'Sync accounts')+'</button>'
     + '<button class="btn btn-light" onclick="loadGoogleAdsPanel().then(render)">Refresh status</button></div>'
@@ -2053,7 +2062,7 @@ function adminIntegrations(){
 
 function dashboard(){
 
-  const client = state.client?.display_name || "AgencyOS";
+  const client = state.client?.display_name || "AnalyticsSEO";
   const d = state.dashboard;
   const m = d?.metrics || {};
   const campaignsList = d?.campaigns || [];
@@ -2262,7 +2271,7 @@ function metaConnectionBar(){
   return `
     <div class="card" style="margin-bottom:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">${body}</div>
-      ${msg ? `<div style="margin-top:10px;font-size:13px;color:${msg.type === "error" ? "#c0392b" : "#2E8B57"}">${esc(msg.text)}</div>` : ""}
+      ${msg ? `<div style="margin-top:10px;font-size:13px;color:${msg.type === "error" ? "#c0392b" : "#00B8B4"}">${esc(msg.text)}</div>` : ""}
     </div>`;
 }
 
@@ -2634,7 +2643,7 @@ async function loadApprovalItems(){
   const d=await apiRequest(admin?"/api/admin/social-posts":"/api/social-posts");
   const filter=document.getElementById("approval-status-filter")?.value||"pending_approval";
   const rows=(d.posts||[]).filter(p=>filter==="all"?true:filter==="pending"?["draft","pending_approval"].includes(p.status):p.status===filter);
-  box.innerHTML=rows.length?'<div class="list">'+rows.map(p=>'<div class="approval list-item"><div class="thumb">AQ</div><div style="min-width:0;flex:1"><b>'+esc(p.caption||"Untitled post")+'</b><div class="muted" style="margin-top:5px">'+esc(p.platform||"—")+' · '+esc(p.status||"draft")+' · '+esc(p.scheduled_at?new Date(p.scheduled_at).toLocaleString("en-IN"):"No schedule")+'</div>'+(p.post_url?'<a href="'+esc(p.post_url)+'" target="_blank" rel="noopener">View post</a>':'')+'</div><div class="actions">'+(p.status==="pending_approval"?'<button class="btn" style="border:1px solid #9bd4b0;color:var(--green);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'approved\')">Approve</button><button class="btn" style="border:1px solid #efaaaa;color:var(--red);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'rejected\')">Reject</button>':'<span class="muted">No review action</span>')+'</div></div>').join("")+'</div>':'<div class="empty">No content found for this status. Add a post using Upload Content.</div>';
+  box.innerHTML=rows.length?'<div class="list">'+rows.map(p=>'<div class="approval list-item"><div class="thumb">AS</div><div style="min-width:0;flex:1"><b>'+esc(p.caption||"Untitled post")+'</b><div class="muted" style="margin-top:5px">'+esc(p.platform||"—")+' · '+esc(p.status||"draft")+' · '+esc(p.scheduled_at?new Date(p.scheduled_at).toLocaleString("en-IN"):"No schedule")+'</div>'+(p.post_url?'<a href="'+esc(p.post_url)+'" target="_blank" rel="noopener">View post</a>':'')+'</div><div class="actions">'+(p.status==="pending_approval"?'<button class="btn" style="border:1px solid #9bd4b0;color:var(--green);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'approved\')">Approve</button><button class="btn" style="border:1px solid #efaaaa;color:var(--red);background:#fff" onclick="updateApproval(\''+esc(p.id)+'\',\'rejected\')">Reject</button>':'<span class="muted">No review action</span>')+'</div></div>').join("")+'</div>':'<div class="empty">No content found for this status. Add a post using Upload Content.</div>';
  }catch(e){box.innerHTML='<div class="error-message">'+esc(e.message)+'</div>';}
 }
 async function updateApproval(id,status){
@@ -2737,7 +2746,7 @@ async function loadSeoData(){
 function chooseSeoDateRange(){alert("The integration syncs the latest available 28-day Search Console query window.");}
 function seo(){
  setTimeout(()=>{if(!state.seoData&&!state.seoLoading)loadSeoData();},0);
- if(!state.seoEnabled)return title("Search Console Overview","Search Console is not enabled for this account.")+'<div class="card">Search Console reporting is available only to clients who have this integration enabled. Contact AgencyOS to enable it.</div>';
+ if(!state.seoEnabled)return title("Search Console Overview","Search Console is not enabled for this account.")+'<div class="card">Search Console reporting is available only to clients who have this integration enabled. Contact AnalyticsSEO to enable it.</div>';
  const d=state.seoData||{},snaps=d.snapshots||[],gsc=snaps.find(x=>x.provider==="search_console"),history=snaps.filter(x=>x.provider==="search_console").slice(0,10),p=gsc?.payload||{},queries=p.queries||[],pages=p.pages||[];
  const syncedAt=gsc?.created_at?new Date(gsc.created_at).toLocaleString("en-IN"):"Not synced";
  const prev=p.previous||null;
@@ -2745,7 +2754,7 @@ function seo(){
  const metric=(label,value,sub="")=>'<div class="card kpi"><div class="label">'+esc(label)+'</div><div class="value" style="font-size:22px">'+esc(value)+'</div>'+(sub?'<div class="muted" style="font-size:12px;margin-top:6px">'+esc(sub)+'</div>':'')+'</div>';
  const table=(headers,rows)=>'<div style="overflow-x:auto"><table class="table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
  return title("Search Console Performance","Google Search Console performance for your website.",'<button class="btn btn-light" onclick="exportSeoCsv()">Export CSV</button> <button class="btn btn-light" onclick="loadSeoData()">Refresh data</button>')
- + '<div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3 style="margin:0">Website overview</h3><div class="muted">'+esc(d.siteUrl||state.seoStatus?.siteUrl||"Website not configured")+'</div></div><span class="badge '+(gsc?'green':'')+'">'+(gsc?'Connected':'Awaiting data')+'</span></div><p class="muted" style="margin-bottom:0">'+(gsc?'Last successful snapshot: '+esc(syncedAt)+'. Report period: '+esc(p.startDate||"—")+' to '+esc(p.endDate||"—")+'. '+(prev?'Compared with '+esc(prev.startDate||"—")+' to '+esc(prev.endDate||"—")+'.':'Previous-period comparison is not available yet; run a new sync.'):'No Search Console snapshot is available yet. Ask your AgencyOS administrator to check the property and sync status.')+'</p>'+(state.seoLoading?'<p>Refreshing Search Console data…</p>':'')+(d.error?'<p class="error-message">'+esc(d.error)+'</p>':'')+'</div>'
+ + '<div class="card" style="margin-bottom:16px"><div class="section-head"><div><h3 style="margin:0">Website overview</h3><div class="muted">'+esc(d.siteUrl||state.seoStatus?.siteUrl||"Website not configured")+'</div></div><span class="badge '+(gsc?'green':'')+'">'+(gsc?'Connected':'Awaiting data')+'</span></div><p class="muted" style="margin-bottom:0">'+(gsc?'Last successful snapshot: '+esc(syncedAt)+'. Report period: '+esc(p.startDate||"—")+' to '+esc(p.endDate||"—")+'. '+(prev?'Compared with '+esc(prev.startDate||"—")+' to '+esc(prev.endDate||"—")+'.':'Previous-period comparison is not available yet; run a new sync.'):'No Search Console snapshot is available yet. Ask your AnalyticsSEO administrator to check the property and sync status.')+'</p>'+(state.seoLoading?'<p>Refreshing Search Console data…</p>':'')+(d.error?'<p class="error-message">'+esc(d.error)+'</p>':'')+'</div>'
  + '<div class="grid three">'+metric("Organic clicks",gsc?fmtNum(p.clicks):"—",gsc?delta(p.clicks,prev?.clicks):"Clicks from Google Search") + metric("Impressions",gsc?fmtNum(p.impressions):"—",gsc?delta(p.impressions,prev?.impressions):"Appearances in search results") + metric("Average position",gsc&&p.averagePosition!=null?Number(p.averagePosition).toFixed(1):"—",gsc&&prev?delta(p.averagePosition,prev.averagePosition,false):"Lower is generally better") + metric("Click-through rate",gsc&&p.ctr!=null?(Number(p.ctr)*100).toFixed(2)+"%":"—",gsc&&prev?((Number(p.ctr)-Number(prev.ctr))*100).toFixed(2)+" percentage points vs previous 28 days":"Clicks divided by impressions") + metric("Queries returned",gsc?fmtNum(queries.length):"—","Top query rows returned by Search Console") + metric("Landing pages",gsc?fmtNum(pages.length):"—","Top page rows returned by Search Console")+'</div>'
  + '<div class="grid two" style="margin-top:16px"><div class="card"><div class="section-head"><h3>Top search queries</h3><button class="btn btn-light" onclick="state.seoShowAllKeywords=!state.seoShowAllKeywords;render()">'+(state.seoShowAllKeywords?'Show less':'View all')+'</button></div>'+(queries.length?table(["Query","Clicks","Impressions","Position"],queries.slice(0,state.seoShowAllKeywords?100:10).map(q=>'<tr><td>'+esc(q.query)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+Number(q.position||0).toFixed(1)+'</td></tr>').join('')):'<p class="muted">No query rows available yet. Run a new sync to load them.</p>')+'</div><div class="card"><h3>Top landing pages</h3>'+(pages.length?table(["Page","Clicks","Impressions","CTR"],pages.slice(0,10).map(q=>'<tr><td style="max-width:240px;overflow-wrap:anywhere">'+esc(q.page)+'</td><td>'+fmtNum(q.clicks)+'</td><td>'+fmtNum(q.impressions)+'</td><td>'+(Number(q.ctr||0)*100).toFixed(2)+'%</td></tr>').join('')):'<p class="muted">Landing-page data will appear after the next Search Console sync.</p>')+'</div></div>'
  + '<div class="card" style="margin-top:16px"><h3>Search performance trend</h3>'+seoTrendChart(history)+'</div>'
@@ -2765,9 +2774,9 @@ function downloadReport(reportType){
 }
  else if(isSocial)details='<p>Social post records are listed in the Social Media page. This report contains the currently loaded dashboard data and does not imply social analytics are fully synced.</p>';
  else details='<h2>Campaign summary</h2><p>Total spend: '+esc(fmtMoney(m.totalSpend))+'</p><p>Impressions: '+esc(fmtNum(m.totalImpressions))+'</p><p>Clicks: '+esc(fmtNum(m.totalClicks))+'</p><p>Leads: '+esc(fmtNum(m.totalLeads))+'</p><h2>Campaigns</h2><table border="1" cellspacing="0" cellpadding="6"><thead><tr><th>Campaign</th><th>Status</th><th>Spend</th><th>Impressions</th><th>Clicks</th><th>Leads</th></tr></thead><tbody>'+campaigns.map(c=>'<tr><td>'+esc(c.campaign_name)+'</td><td>'+esc(c.status)+'</td><td>'+esc(fmtMoney(c.spend))+'</td><td>'+esc(fmtNum(c.impressions))+'</td><td>'+esc(fmtNum(c.clicks))+'</td><td>'+esc(fmtNum(c.leads))+'</td></tr>').join('')+'</tbody></table>';
- const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(reportType)}</title><style>body{font:15px Arial,sans-serif;margin:36px;color:#222}h1{color:#5A3FA0}table{border-collapse:collapse;width:100%}th{background:#f3f0fa}</style></head><body><h1>AgencyOS — ${esc(reportType)}</h1><p>Generated ${new Date().toLocaleString("en-IN")}</p><p>Client: ${esc(state.client?.display_name || "AgencyOS")}</p>${details}<hr><small>Generated from data currently available in the AgencyOS Client Portal. Missing integrations are identified above.</small></body></html>`
+ const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(reportType)}</title><style>body{font:15px Arial,sans-serif;margin:36px;color:#222}h1{color:#082B4C}table{border-collapse:collapse;width:100%}th{background:#e8f2f7}</style></head><body><h1>AnalyticsSEO — ${esc(reportType)}</h1><p>Generated ${new Date().toLocaleString("en-IN")}</p><p>Client: ${esc(state.client?.display_name || "AnalyticsSEO")}</p>${details}<hr><small>Generated from data currently available in the AnalyticsSEO Client Portal. Missing integrations are identified above.</small></body></html>`
  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='aq-setu-'+reportType.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ a.href=url;a.download='analyticsseo-'+reportType.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 function reports(){
  const types=["Monthly Performance Report","Google Ads Report","Meta Ads Report","Search Console Report","Social Media Report"];
@@ -2831,15 +2840,15 @@ async function openProfileSettings(){
   try{
     const d=await apiRequest('/api/auth/profile',{method:'PATCH',body:JSON.stringify({name:name.trim(),email:email.trim()})});
     state.user={...(state.user||{}),...d.user};
-    localStorage.setItem('aqsetu_user',JSON.stringify(state.user));
+    localStorage.setItem('analyticsseo_user',JSON.stringify(state.user));
     render(); alert('Account settings updated.');
   }catch(e){alert(e.message);}
 }
 
 function openNotificationSettings(){
-  const enabled=localStorage.getItem('aqsetu_notifications')==='true';
+  const enabled=localStorage.getItem('analyticsseo_notifications')==='true';
   if(confirm(enabled?'Notifications are ON. Turn them OFF?':'Notifications are OFF. Turn them ON?')){
-    localStorage.setItem('aqsetu_notifications',String(!enabled));
+    localStorage.setItem('analyticsseo_notifications',String(!enabled));
     alert('Notification setting updated.');
   }
 }
@@ -2872,21 +2881,21 @@ function profile(){
   const settingsAction =
     isAdmin
       ? "alert('Account settings will be connected here next.')"
-      : "alert('Your account settings are managed by AgencyOS.')";
+      : "alert('Your account settings are managed by AnalyticsSEO.')";
 
   const usersAction =
     isAdmin
       ? "go('Users')"
-      : "alert('User and permission changes are managed by AgencyOS.')";
+      : "alert('User and permission changes are managed by AnalyticsSEO.')";
 
   const accountsAction =
     isAdmin
       ? "go('Integrations')"
-      : "alert('Connected accounts are managed by AgencyOS.')";
+      : "alert('Connected accounts are managed by AnalyticsSEO.')";
 
   return title(
     "Profile & Settings",
-    "Manage your AgencyOS client account."
+    "Manage your AnalyticsSEO client account."
   )
 
   + `
@@ -2908,11 +2917,11 @@ function profile(){
         <div>
 
           <h2 style="margin:0">
-            ${user.name || "AgencyOS Admin"}
+            ${user.name || "AnalyticsSEO Admin"}
           </h2>
 
           <div class="muted">
-            ${user.email || "admin@aqsetu.in"}
+            ${user.email || "AnalyticsSEO Admin"}
             ·
             ${roleLabel}
           </div>
@@ -3016,10 +3025,10 @@ function render(){
 async function initializeApp(){
 
   const token =
-    sessionStorage.getItem("aqsetu_token");
+    sessionStorage.getItem("analyticsseo_token");
 
   const savedUser =
-    sessionStorage.getItem("aqsetu_user");
+    sessionStorage.getItem("analyticsseo_user");
 
   if(token){
 
