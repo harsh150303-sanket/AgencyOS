@@ -729,7 +729,7 @@ for (const [oldKey, newKey] of [["aqsetu_token", "analyticsseo_token"], ["aqsetu
 // Served by the Express backend, so use the same origin. Fall back to
 // localhost only if the file is opened directly from disk.
 const API_URL = location.protocol.startsWith("http")
-  ? (location.hostname.endsWith("netlify.app") ? "https://darkgray-beaver-562547.hostingersite.com" : location.origin)
+  ? (location.hostname.endsWith("netlify.app") ? "https://agencyos-f11f.onrender.com" : location.origin)
   : "http://localhost:5000";
 
 const state = {
